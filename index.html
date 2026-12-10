@@ -73,7 +73,7 @@
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* botões */
-  .btn{display:inline-flex;align-items:center;gap:.65em;padding:1em 1.8em;border-radius:999px;font-weight:600;font-size:.95rem;cursor:pointer;border:0;font-family:inherit;
+  .btn{display:inline-flex;align-items:center;text-align:center;gap:.65em;padding:1em 1.8em;border-radius:999px;font-weight:600;font-size:.95rem;cursor:pointer;border:0;font-family:inherit;
     transition:background var(--t-quick) var(--ease),color var(--t-quick) var(--ease),border-color var(--t-quick) var(--ease),transform var(--t-quick) var(--ease)}
   .btn:active{transform:scale(.97)}
   .btn svg{width:18px;height:18px;flex-shrink:0}
@@ -982,7 +982,7 @@
         <form class="plan-form" id="plan" novalidate>
           <fieldset><legend><span class="pl-n">1</span>Qual a ocasião?</legend><div class="pills pl-pills"><input type="radio" name="pl-oc" id="pl0" value="Casamento"><label for="pl0">Casamento</label><input type="radio" name="pl-oc" id="pl1" value="Batismo e igreja"><label for="pl1">Batismo e igreja</label><input type="radio" name="pl-oc" id="pl2" value="Aniversário e festa"><label for="pl2">Aniversário e festa</label><input type="radio" name="pl-oc" id="pl3" value="Família e amigos" checked><label for="pl3">Família e amigos</label><input type="radio" name="pl-oc" id="pl4" value="Empresa"><label for="pl4">Empresa</label></div></fieldset>
           <fieldset><legend><span class="pl-n">2</span>Quantas pessoas? <output id="pl-pes-o">15</output></legend>
-            <input type="range" id="pl-pes" min="2" max="30" value="15" aria-describedby="pl-pes-h"><small id="pl-pes-h" class="pl-h">De 2 a 30 pessoas</small></fieldset>
+            <input type="range" id="pl-pes" min="2" max="30" value="15" aria-label="Quantas pessoas" aria-describedby="pl-pes-h"><small id="pl-pes-h" class="pl-h">De 2 a 30 pessoas</small></fieldset>
           <fieldset><legend><span class="pl-n">3</span>Quantas noites?</legend>
             <div class="seg" role="radiogroup"><input type="radio" name="pl-noites" id="pn1" value="1"><label for="pn1">1 noite</label><input type="radio" name="pl-noites" id="pn2" value="2" checked><label for="pn2">2 noites</label><input type="radio" name="pl-noites" id="pn3" value="3"><label for="pn3">3 ou mais</label></div></fieldset>
           <fieldset><legend><span class="pl-n">4</span>O que não pode faltar?</legend>
@@ -1200,7 +1200,7 @@
   <div class="pm-body">
     <h3></h3>
     <p class="pm-desc"></p>
-    <a class="btn btn-primary pm-cta" target="_blank" rel="noopener">Consultar uma data</a>
+    <a class="btn btn-primary pm-cta" href="#consulta" target="_blank" rel="noopener">Consultar uma data</a>
   </div>
   <button class="pm-close" type="button" aria-label="Fechar foto">×</button>
 </dialog>
