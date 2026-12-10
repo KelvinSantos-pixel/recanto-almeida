@@ -462,36 +462,106 @@
     .arch-frame .seal{width:78px;height:78px}
   }
 
-  /* topo com a foto em tela inteira, como no site da Val (07/12/2026) */
-  .hero{min-height:100svh;padding:120px 0 80px;isolation:isolate}
+  /* ===== Layout próprio do Recanto (09/12/2026) ===== */
+  /* topo: foto na largura toda, texto claro e consulta rápida */
+  .hero{min-height:100svh;padding:130px 0 70px;isolation:isolate;align-items:end;color:#fff}
   .hero::after{display:none}
-  .hero .wrap{position:static}
-  .hero-copy{position:relative;z-index:2}
-  .hero-art{position:absolute;top:0;right:0;bottom:0;left:auto;width:58%;max-width:none;margin:0;z-index:1;perspective:none;transform:none!important}
-  .hero-art .arch-frame{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;padding:0;background:none;border:0;box-shadow:none;transform:none!important}
-  .hero-art .arch-frame::before{display:none}
-  .hero-art .arch{position:relative;border-radius:0;background:oklch(90% .03 60)}
-  .hero-art .arch img{object-position:50% 50%}
-  .hero-art .arch::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(90deg, var(--cream) 0%, color-mix(in oklch, var(--cream) 55%, transparent) 14%, transparent 40%),
-               linear-gradient(180deg, color-mix(in oklch, var(--cream) 45%, transparent) 0, transparent 16%, transparent 78%, color-mix(in oklch, var(--cream) 60%, transparent))}
-  .hero-art .tag{left:auto;right:5%;bottom:9%}
-  .hero-art .seal{right:5%;top:auto;bottom:calc(9% + 96px)}
-  @media (min-width:961px){header:not(.scrolled) .menu{background:color-mix(in oklch, var(--cream) 80%, transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--glass-line);border-radius:999px;padding:.35rem .4rem .35rem 1.3rem}}
-  @media (max-width:960px){
-    .hero{align-items:end;padding:110px 0 32px}
-    .hero-art{width:100%;left:0}
-    .hero-art .arch img{object-position:30% 50%}
-    .hero-art .arch::after{background:linear-gradient(180deg, color-mix(in oklch, var(--cream) 90%, transparent) 0, color-mix(in oklch, var(--cream) 55%, transparent) 9%, transparent 17%, transparent 34%, oklch(18% .04 35 / .55) 52%, oklch(15% .04 35 / .92) 100%)}
-    .hero h1{font-size:clamp(2.3rem,10vw,3rem);margin-bottom:.9rem;color:#fff}
-    .hero h1 em{color:var(--gold)}
-    .hero .lead{font-size:.98rem;margin-bottom:1.4rem;color:rgba(255,255,255,.9)}
-    .hero .chips,.hero-art .tag,.hero-art .seal{display:none}
-    .hero .btn-line{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.1)}
-    .hero .place,.hero .rating{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
-    .hero .rating b{color:#fff}
-    .hero .rating .stars{color:var(--gold)}
+  .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:oklch(35% .05 40)}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(calc(1.08 - var(--hp,0) * .04));animation:kenburns 18s var(--ease) both}
+  @keyframes kenburns{from{transform:scale(1.16)}to{transform:scale(1.08)}}
+  .hero-bg::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, oklch(20% .04 35 / .55) 0, transparent 22%),
+               linear-gradient(90deg, oklch(20% .05 35 / .82) 0, oklch(22% .05 35 / .5) 45%, transparent 75%),
+               linear-gradient(0deg, oklch(18% .05 35 / .55) 0, transparent 40%)}
+  .hero-grid{grid-template-columns:1.1fr minmax(300px,.75fr);align-items:end}
+  .hero h1{color:#fff;text-shadow:0 2px 30px oklch(15% .04 35 / .35)}
+  .hero h1 em{color:var(--gold)}
+  .hero .lead{color:rgba(255,255,255,.9);margin-bottom:1.6rem}
+  .hero .place,.hero .rating{color:#fff;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+  .hero .rating{margin-top:0}
+  .hero .rating b{color:#fff}
+  .hero .rating .stars{color:var(--gold)}
+  .quick{background:var(--white);color:var(--ink);border-radius:28px;padding:1.6rem;display:grid;gap:.9rem;box-shadow:0 40px 80px -30px oklch(15% .05 35 / .7);
+    border-top:5px solid var(--gold);opacity:0;animation:fadeRise var(--t-std) var(--ease) .8s forwards}
+  .quick h2{font-size:1.65rem}
+  .quick .mask-h{clip-path:none!important;transform:none!important}
+  .quick-sub{font-size:.88rem;color:var(--muted);margin-top:-.5rem}
+  .quick label{display:grid;gap:.3rem;font-size:.84rem;font-weight:600;color:var(--muted)}
+  .quick label small{font-weight:400}
+  .q-dates{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .quick input{min-height:48px;padding:10px 12px}
+  .q-go{justify-content:center;font-size:1rem;padding:1em}
+  .q-err{font-size:.85rem;color:#a3261b;min-height:0}
+  .q-err:empty{display:none}
+  .quick-more{font-size:.86rem;text-align:center;color:var(--barro-deep);text-decoration:underline;text-underline-offset:3px;padding:.4rem 0}
+  @media (min-width:901px){
+    header:not(.scrolled) .logo,header:not(.scrolled) .menu a:not(.btn){color:#fff}
+    header:not(.scrolled) .logo small{color:var(--gold)}
   }
+  @media (max-width:900px){header:not(.scrolled) .burger:not(.open) span{background:#fff} header:not(.scrolled) .logo{color:#fff} header:not(.scrolled) .logo small{color:var(--gold)}}
+  @media (max-width:960px){
+    .hero{min-height:auto;padding:110px 0 40px}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:2rem}
+    .hero-bg::after{background:linear-gradient(180deg, oklch(20% .05 35 / .55) 0, oklch(20% .05 35 / .45) 40%, oklch(16% .05 35 / .85) 100%)}
+    .hero h1{font-size:clamp(2.3rem,10vw,3rem)}
+    .hero .lead{font-size:.98rem}
+  }
+
+  /* espaços em grade de fotos */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(170px,17vw,230px);gap:1rem}
+  .tile{position:relative;border-radius:24px;overflow:hidden;display:block;color:#fff;isolation:isolate}
+  .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform 1.1s var(--ease-out)}
+  .tile:hover img{transform:scale(1.06)}
+  .tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg, oklch(18% .05 35 / .75), transparent 55%)}
+  .tile span{position:absolute;left:1rem;right:1rem;bottom:.9rem;font-size:.84rem;line-height:1.35;opacity:.95}
+  .tile b{display:block;font-family:var(--display);font-weight:500;font-size:1.3rem;opacity:1}
+  .t-big{grid-column:span 2;grid-row:span 2}
+  .t-big b{font-size:2rem}
+  .t-wide{grid-column:span 2}
+  @media (max-width:760px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.t-big{grid-row:span 2}.t-wide{grid-column:span 2}.tile b{font-size:1.1rem}.tile span{font-size:.78rem}}
+
+  /* o que tem no sítio */
+  .amenities{padding-top:clamp(60px,8vw,100px);padding-bottom:0}
+  .amen-lead{color:var(--muted);margin:.8rem 0 2.4rem}
+  .amen-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .amen{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:1.5rem}
+  .amen h3{font-size:1.35rem;margin-bottom:.9rem;color:var(--barro-deep)}
+  .amen ul{display:grid;gap:.55rem}
+  .amen li{list-style:none;display:flex;gap:.6rem;font-size:.95rem;line-height:1.4}
+  .amen li::before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:.12em;border-radius:50%;background:var(--leaf-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232f5d3a' stroke-width='3'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+  .amen li small{color:var(--muted)}
+  .amen-ask{background:var(--sand);border-style:dashed}
+  .amen-ask p{font-size:.9rem;color:var(--muted);margin-bottom:.8rem}
+  .amen .ask li::before{background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e2e1a' stroke-width='2.6'%3E%3Cpath d='M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01'/%3E%3C/svg%3E") center/13px no-repeat}
+  .amen-ask .btn{margin-top:1.1rem;padding:.7em 1.2em;font-size:.86rem}
+  @media (max-width:960px){.amen-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.amen-grid{grid-template-columns:1fr}}
+
+  /* rota */
+  .route-btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+  .sunset{aspect-ratio:4/5}
+  .sunset video{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+
+  /* calendário */
+  .cal{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:1.2rem}
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+  .cal-title{font-family:var(--display);font-weight:500;font-size:1.25rem}
+  .cal-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--cream);font-size:1.4rem;cursor:pointer;color:var(--ink)}
+  .cal-nav:hover:not(:disabled){background:var(--barro-deep);color:#fff}
+  .cal-nav:disabled{opacity:.35;cursor:default}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+  .cal-wd{font-size:.75rem;color:var(--muted);padding:.2rem 0;font-weight:600}
+  .cal-d{aspect-ratio:1;min-height:38px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:.92rem;cursor:pointer;color:var(--ink);transition:background var(--t-quick) var(--ease)}
+  .cal-d:hover:not(:disabled){background:var(--sand)}
+  .cal-d:disabled{color:oklch(70% .02 40);cursor:default}
+  .cal-d.today{box-shadow:inset 0 0 0 1.5px var(--gold)}
+  .cal-d.res{text-decoration:line-through;background:repeating-linear-gradient(135deg, oklch(92% .03 40), oklch(92% .03 40) 4px, transparent 4px, transparent 8px);color:oklch(55% .05 35)}
+  .cal-d.mid{background:oklch(93% .05 60);border-radius:4px}
+  .cal-d.sel{background:var(--barro-deep);color:#fff;font-weight:700}
+  .cal-legend{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:.8rem}
+  .lg{width:14px;height:14px;border-radius:4px;display:inline-block}
+  .lg-sel{background:var(--barro-deep)}
+  .lg-res{background:repeating-linear-gradient(135deg, oklch(85% .04 40), oklch(85% .04 40) 3px, transparent 3px, transparent 6px);border:1px solid var(--line);margin-left:.6rem}
 
   /* movimento reduzido: troca deslocamento por esmaecer, mantém o resto mais lento */
   @media (prefers-reduced-motion: reduce){
@@ -525,27 +595,26 @@
 
 <main id="top">
   <section class="hero">
+    <div class="hero-bg"><img src="img/hero-piscina.webp" alt="" width="1122" height="842" fetchpriority="high"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="place"><b>50 min de BH</b> Azurita · Mateus Leme, MG</p>
         <h1><span class="ln"><span>O sítio inteiro</span></span><span class="ln"><span>só pra sua família</span></span><span class="ln"><span><em>e mais ninguém.</em></span></span></h1>
         <p class="lead">Piscina aquecida com vista pras montanhas, churrasqueira, cozinha completa e espaço para até 30 pessoas. Você sai de BH depois do almoço e chega antes do sol descer.</p>
-        <div class="hero-cta">
-          <a href="#consulta" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Consultar minha data</a>
-          <a href="#fotos" class="btn btn-line">Ver o sítio</a>
-        </div>
         <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%ADtio+Recanto+Almeida+Azurita+Mateus+Leme" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>15 avaliações no Google</span></a>
-        <ul class="chips" aria-label="Destaques">
-          <li>Piscina aquecida</li><li>Churrasqueira</li><li>Sinuca</li><li>Redes e mirante</li><li>Até 30 pessoas</li>
-        </ul>
       </div>
-      <div class="hero-art">
-        <div class="arch-frame">
-          <div class="arch"><img src="img/hero-piscina.webp" alt="Piscina do Recanto Almeida com espreguiçadeiras, deck de madeira e vista para as montanhas" width="1122" height="842" fetchpriority="high"></div>
-          <div class="seal"><img src="img/logo.webp" alt="" width="104" height="104"></div>
-          <div class="tag"><strong>“Recomendo de olhos fechados”</strong>Marcelo B., avaliação no Google</div>
+      <form class="quick" id="quick" novalidate aria-labelledby="t-quick">
+        <h2 id="t-quick">Consulte sua data</h2>
+        <p class="quick-sub">Resposta com disponibilidade e valor pelo WhatsApp.</p>
+        <div class="q-dates">
+          <label>Entrada<input type="date" id="q-in"></label>
+          <label>Saída<input type="date" id="q-out"></label>
         </div>
-      </div>
+        <label>Pessoas <small>(até 30)</small><input type="number" id="q-pes" min="1" max="30" inputmode="numeric" placeholder="Ex.: 15"></label>
+        <p class="q-err" id="q-err" role="alert"></p>
+        <a href="#" class="btn btn-wa q-go" id="q-go" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Ver disponibilidade</a>
+        <a href="#consulta" class="quick-more">Ver o calendário e a consulta completa ↓</a>
+      </form>
     </div>
   </section>
 
@@ -600,36 +669,40 @@
         <h2 id="t-espacos">Tudo dentro <em>da porteira</em></h2>
         <p>A casa, a piscina e o campo na mesma propriedade. É só chegar, abrir a porta e aproveitar.</p>
       </div>
-      <div class="spaces">
-        <div class="space" data-reveal>
-          <img src="img/piscina-2.webp" alt="" loading="lazy">
-          <h3>Piscina aquecida<small>Com vista pras montanhas</small></h3>
-          <p>Deck de madeira e espreguiçadeiras. O aquecimento é opcional e precisa ser pedido com 48h de antecedência.</p>
-          <a class="btn btn-line wa-link" data-msg="Olá! Quero consultar uma data com a piscina aquecida no Recanto Almeida.">Consultar</a>
+      <div class="bento">
+        <a class="tile t-big" href="#fotos" data-reveal><img src="img/piscina-2.webp" alt="Piscina com espreguiçadeiras e deck de madeira" loading="lazy"><span><b>Piscina aquecida</b>com vista pras montanhas · aquecimento sob pedido, 48h antes</span></a>
+        <a class="tile" href="#fotos" data-reveal><img src="img/churrasqueira.webp" alt="Churrasqueira de tijolos com bancada e geladeira" loading="lazy"><span><b>Churrasqueira</b>bancada e geladeira do lado</span></a>
+        <a class="tile" href="#fotos" data-reveal><img src="img/cozinha.webp" alt="Cozinha equipada e sala de refeições" loading="lazy"><span><b>Cozinha completa</b>fogão, geladeira e utensílios</span></a>
+        <a class="tile" href="#fotos" data-reveal><img src="img/sinuca.webp" alt="Mesa de sinuca na área coberta" loading="lazy"><span><b>Sinuca</b>e mesas longas na área coberta</span></a>
+        <a class="tile" href="#fotos" data-reveal><img src="img/mirante-2.webp" alt="Mirante de madeira com poltronas e vista" loading="lazy"><span><b>Mirante</b>deck com vista pra serra</span></a>
+        <a class="tile t-wide" href="#fotos" data-reveal><img src="img/suite.webp" alt="Suíte de casal com cama, TV e janela" loading="lazy"><span><b>Quartos</b>suíte de casal, dormitório coletivo e quartos com TV</span></a>
+        <a class="tile t-wide" href="#fotos" data-reveal><img src="img/casa-redes.webp" alt="Varanda com redes e gramado com gol" loading="lazy"><span><b>Campo, vôlei e redes</b>gramado pras crianças, do lado da casa</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="amenities" aria-labelledby="t-tem">
+    <div class="wrap">
+      <h2 id="t-tem">O que tem <em>no sítio</em></h2>
+      <p class="amen-lead">Pra você planejar a estadia sem surpresa.</p>
+      <div class="amen-grid">
+        <div class="amen" data-reveal>
+          <h3>Lazer</h3>
+          <ul><li>Piscina aquecida <small>(pedir com 48h)</small></li><li>Mesa de sinuca</li><li>Campo com gol e vôlei</li><li>Redes e cadeira suspensa</li><li>Mirante com deck de madeira</li><li>Jardim com fonte</li></ul>
         </div>
-        <div class="space" data-reveal>
-          <img src="img/churrasqueira.webp" alt="" loading="lazy">
-          <h3>Churrasqueira e cozinha<small>Fogão, geladeira e utensílios</small></h3>
-          <p>Dá pra preparar refeição pro grupo inteiro e comer todo mundo junto nas mesas longas da área coberta.</p>
-          <a class="btn btn-line wa-link" data-msg="Olá! Quero consultar uma data para um churrasco em família no Recanto Almeida.">Consultar</a>
+        <div class="amen" data-reveal>
+          <h3>Cozinha e churrasco</h3>
+          <ul><li>Churrasqueira com bancada</li><li>Cozinha completa: fogão e geladeira</li><li>Utensílios pro grupo inteiro</li><li>Mesas longas na área coberta</li><li>Área gourmet</li></ul>
         </div>
-        <div class="space" data-reveal>
-          <img src="img/sinuca.webp" alt="" loading="lazy">
-          <h3>Sinuca e mesas longas<small>Área coberta, chova ou faça sol</small></h3>
-          <p>Lugar pra jogar, conversar e passar a tarde mesmo se o tempo virar.</p>
-          <a class="btn btn-line wa-link" data-msg="Olá! Quero consultar uma data no Recanto Almeida.">Consultar</a>
+        <div class="amen" data-reveal>
+          <h3>Pra dormir</h3>
+          <ul><li>Até 30 pessoas</li><li>Suíte de casal</li><li>Dormitório coletivo</li><li>Quartos com TV</li><li>Banheiros pro grupo</li></ul>
         </div>
-        <div class="space" data-reveal>
-          <img src="img/quarto.webp" alt="" loading="lazy">
-          <h3>Quartos<small>Suíte de casal e dormitório coletivo</small></h3>
-          <p>Camas de casal e de solteiro, com banheiros pro grupo. Até 30 pessoas no total.</p>
-          <a class="btn btn-line wa-link" data-msg="Olá! Quero saber sobre os quartos e camas do Recanto Almeida.">Ver quartos</a>
-        </div>
-        <div class="space" data-reveal>
-          <img src="img/campo.webp" alt="" loading="lazy">
-          <h3>Campo, redes e mirante<small>Espaço pras crianças</small></h3>
-          <p>Gramado com gol e vôlei, redes na varanda e um mirante de madeira pra ver o sol se pôr.</p>
-          <a class="btn btn-line wa-link" data-msg="Olá! Quero consultar uma data no Recanto Almeida com as crianças.">Consultar</a>
+        <div class="amen amen-ask" data-reveal>
+          <h3>Pergunte antes</h3>
+          <p>Esses detalhes a gente confirma pelo WhatsApp:</p>
+          <ul class="ask"><li>Roupa de cama e banho</li><li>Wi-Fi e sinal de celular</li><li>Pets</li><li>Som e horários</li><li>Horário de entrada e saída</li></ul>
+          <a class="btn btn-line wa-link" data-msg="Olá! Antes de reservar, queria tirar umas dúvidas sobre o Recanto Almeida (roupa de cama, Wi-Fi, pets e horários).">Tirar dúvidas</a>
         </div>
       </div>
     </div>
@@ -693,8 +766,12 @@
           <li><h3>MG-050</h3><p>Rodovia principal, sentido Itaúna.</p></li>
           <li><h3>Azurita</h3><p>Rua Otávio J. Resende, distrito de Mateus Leme.</p></li>
         </ol>
+        <div class="route-btns">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=-20.0013473,-44.4902286" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Rota no Google Maps</a>
+          <a class="btn btn-line" href="https://waze.com/ul?ll=-20.0013473,-44.4902286&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+        </div>
       </div>
-      <figure class="sunset" data-reveal><img src="img/varanda-serra.webp" alt="Varanda coberta com vista para a serra e céu azul" loading="lazy"><figcaption><b>Cachoeiras, serra e silêncio</b>Dá pra passar o dia explorando a região e voltar pra cá no fim da tarde.</figcaption></figure>
+      <figure class="sunset" data-reveal><video class="loopv" src="midia/cafezinho.mp4" poster="midia/cafezinho.jpg" muted loop playsinline preload="none" aria-label="Vídeo: pôr do sol visto do sítio, com a frase um cafezinho, essa vista e nenhuma pressa"></video><figcaption><b>O fim de tarde é o programa</b>Dá pra passar o dia explorando a serra e voltar pra ver o sol se pôr daqui.</figcaption></figure>
     </div>
   </section>
 
@@ -702,9 +779,13 @@
     <div class="wrap booking-grid">
       <div class="booking-side">
         <h2 id="t-consulta">Consulte sua <em>data</em></h2>
-        <p>Preencha ao lado e a mensagem já vai pronta pro WhatsApp. A gente responde com disponibilidade e valor.</p>
-        <div class="pic"><video class="loopv" src="midia/cafezinho.mp4" poster="midia/cafezinho.jpg" muted loop playsinline preload="none" aria-label="Vídeo: pôr do sol visto do sítio, com a frase um cafezinho, essa vista e nenhuma pressa"></video></div>
-        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Réveillon (30/12 a 03/01) já está reservado.</b> Natal e outros feriados: consulte.</span></p>
+        <p>Toque na entrada e na saída no calendário. As datas vão pro formulário e a mensagem segue pronta pro WhatsApp.</p>
+        <div class="cal" id="cal">
+          <div class="cal-head"><button type="button" class="cal-nav" data-d="-1" aria-label="Mês anterior">‹</button><strong class="cal-title" aria-live="polite"></strong><button type="button" class="cal-nav" data-d="1" aria-label="Próximo mês">›</button></div>
+          <div class="cal-grid" role="grid"></div>
+          <p class="cal-legend"><span class="lg lg-sel"></span>sua escolha <span class="lg lg-res"></span>já reservado</p>
+        </div>
+        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Réveillon (30/12 a 03/01) já está reservado.</b> As outras datas a gente confirma no WhatsApp.</span></p>
       </div>
 
       <form class="card" id="form" novalidate>
@@ -889,16 +970,6 @@
   }));
   document.querySelectorAll('a[href^="#"]:not([href="#top"]):not([href="#"])').forEach(a => a.addEventListener('click', () => setTimeout(() => history.replaceState(null, '', location.pathname + location.search), 0)));
 
-  // foto inclina de leve seguindo o mouse
-  const art = document.querySelector('.hero-art'), frame = art.querySelector('.arch-frame'), tag = art.querySelector('.tag');
-  if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    art.addEventListener('pointermove', e => {
-      const r = art.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      frame.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`; tag.style.transform = `translate3d(${x * -14}px, ${y * -10}px, 40px)`;
-    });
-    art.addEventListener('pointerleave', () => { frame.style.transform = ''; tag.style.transform = ''; });
-  }
-
   // rolagem que conta a história: topo recua, frase acende, caminho se desenha, contato abre em cortina
   const heroSec = document.querySelector('.hero'), contactSec = document.querySelector('.contact'), tl = document.querySelector('.timeline'), sun = document.querySelector('.sunset');
   document.querySelectorAll('.word-light').forEach(q => {
@@ -1050,6 +1121,68 @@
     }
   });
   atualizar();
+
+  // ---- consulta rápida do topo ----
+  const qIn = $('q-in'), qOut = $('q-out'), qPes = $('q-pes'), qGo = $('q-go'), qErr = $('q-err');
+  qIn.min = hojeISO; qOut.min = hojeISO;
+  const qMsg = () => {
+    const l = ['Olá! Vim pelo site e quero saber a disponibilidade do Recanto Almeida.', ''];
+    if (qIn.value) l.push('*Entrada:* ' + fmt(qIn.value));
+    if (qOut.value) l.push('*Saída:* ' + fmt(qOut.value));
+    if (qPes.value) l.push('*Pessoas:* ' + qPes.value);
+    return l.join('\n');
+  };
+  const qCheck = () => {
+    const e = qIn.value, o = qOut.value, p = parseInt(qPes.value, 10);
+    if (!e || !o) return 'Escolha a entrada e a saída.';
+    if (e < hojeISO) return 'A entrada já passou.';
+    if (o <= e) return 'A saída precisa ser depois da entrada.';
+    if (bloqueada(e, o)) return 'O Réveillon (30/12 a 03/01) já está reservado.';
+    if (!(p >= 1 && p <= 30)) return p > 30 ? 'Recebemos até 30 pessoas.' : 'Informe quantas pessoas vêm.';
+    return '';
+  };
+  const qSync = () => {
+    qGo.href = waUrl(qMsg()); if (qIn.value) qOut.min = qIn.value;
+    // leva as respostas pra consulta completa e pro calendário
+    if (qIn.value) $('entrada').value = qIn.value; if (qOut.value) $('saida').value = qOut.value; if (qPes.value) $('pessoas').value = qPes.value;
+    atualizar(); drawCal();
+    if (qErr.textContent) qErr.textContent = qCheck();
+  };
+  ['input','change'].forEach(ev => $('quick').addEventListener(ev, qSync));
+  $('quick').addEventListener('submit', e => e.preventDefault());
+  qGo.addEventListener('click', e => { const m = qCheck(); qErr.textContent = m; if (m) e.preventDefault(); });
+
+  // ---- calendário: datas reservadas riscadas; toque na entrada e na saída ----
+  const cal = $('cal'), calGrid = cal.querySelector('.cal-grid'), calTitle = cal.querySelector('.cal-title');
+  const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  let view = new Date(); view.setDate(1);
+  const minView = new Date(view);
+  function drawCal() {
+    const y = view.getFullYear(), m = view.getMonth(), first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
+    const e = $('entrada').value, o = $('saida').value;
+    calTitle.textContent = `${meses[m][0].toUpperCase()+meses[m].slice(1)} de ${y}`;
+    cal.querySelector('[data-d="-1"]').disabled = view <= minView;
+    let h = ['D','S','T','Q','Q','S','S'].map(d => `<span class="cal-wd" aria-hidden="true">${d}</span>`).join('');
+    for (let i = 0; i < first; i++) h += '<span></span>';
+    for (let d = 1; d <= n; d++) {
+      const k = iso(new Date(y, m, d)), past = k < hojeISO, res = bloqueada(k, k);
+      const cls = [res ? 'res' : '', k === e || k === o ? 'sel' : '', e && o && k > e && k < o ? 'mid' : '', k === hojeISO ? 'today' : ''].join(' ');
+      h += `<button type="button" class="cal-d ${cls}" data-k="${k}" ${past || res ? 'disabled' : ''} aria-label="${d} de ${meses[m]}${res ? ', já reservado' : ''}" aria-pressed="${k === e || k === o}">${d}</button>`;
+    }
+    calGrid.innerHTML = h;
+  }
+  cal.querySelectorAll('.cal-nav').forEach(b => b.addEventListener('click', () => { view.setMonth(view.getMonth() + +b.dataset.d); drawCal(); }));
+  calGrid.addEventListener('click', ev => {
+    const b = ev.target.closest('.cal-d'); if (!b || b.disabled) return;
+    const k = b.dataset.k, e = $('entrada').value, o = $('saida').value;
+    if (!e || o || k <= e) { $('entrada').value = k; $('saida').value = ''; }
+    else $('saida').value = k;
+    qIn.value = $('entrada').value; qOut.value = $('saida').value; qGo.href = waUrl(qMsg());
+    $('entrada').dispatchEvent(new Event('change', {bubbles:true})); atualizar(); drawCal();
+  });
+  ['entrada','saida'].forEach(id => $(id).addEventListener('change', () => { qIn.value = $('entrada').value; qOut.value = $('saida').value; drawCal(); }));
+  drawCal(); qSync();
 </script>
 </body>
 </html>

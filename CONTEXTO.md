@@ -8,7 +8,11 @@ Feito com a receita `site-clinica-premium` (site da Val) adaptada para hospedage
 
 ## Onde está cada coisa
 - `index.html` — site inteiro (CSS e JS dentro). WhatsApp e datas bloqueadas no topo do `<script>` final (`WA`, `BLOQUEIOS`).
-- Topo: foto em tela inteira (`img/hero-piscina.webp`), igual ao topo atual do site da Val (bloco CSS "topo com a foto em tela inteira"). No celular o texto fica branco sobre a foto.
+- Layout próprio (09/12/2026, pedido do Kelvin: diferente da Val e mais útil pra quem aluga). Só a bolinha e a barra do WhatsApp continuam iguais às da Val.
+  - Topo: foto na largura toda + cartão "Consulte sua data" (entrada, saída, pessoas → WhatsApp). Ele preenche também a consulta completa e o calendário.
+  - Espaços: grade de fotos (`.bento`) + "O que tem no sítio" (`.amenities`), com a coluna "Pergunte antes" para o que não está confirmado.
+  - Como chegar: botões de rota no Google Maps e Waze; vídeo do pôr do sol no lugar da foto.
+  - Consulta: calendário (`#cal`) com as datas de `BLOQUEIOS` riscadas; tocar na entrada e na saída preenche o formulário.
 - `img/` — fotos recortadas dos posts do Instagram e do site antigo (sem o texto por cima). `og.jpg` = imagem de compartilhamento.
 - `midia/` — vídeos do Instagram: `passeio.mp4` (43 s, com som ao tocar) e `cafezinho.mp4` (pôr do sol em loop, sem som). Ficaram de fora: o vídeo da estrada (câmera de segurança) e os 2 reels de dezembro que dizem "até 25 pessoas" (a bio e o site dizem 30; confirmar).
 - `fonts/` — Fraunces e Figtree (@fontsource-variable).
