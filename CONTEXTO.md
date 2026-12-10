@@ -22,6 +22,7 @@ Feito com a receita `site-clinica-premium` (site da Val) adaptada para hospedage
 - `fonts/` — Playfair Display (títulos, a mesma do site da Val, pedido do Kelvin 09/12/2026) e Figtree (texto), do @fontsource-variable. Os arquivos Fraunces ficaram na pasta, sem uso.
 - Cores tiradas da logo (09/12/2026): verde-escuro `#1d4a38` (botões, `--barro-deep`), laranja do tucano `#ad4707` (era #c4520a) (destaques, `--barro`), amarelo do bico `#f7b52c` (`--gold`), tinta `#142526`, creme `#fbf6e8`. Os nomes das variáveis continuam os antigos.
 - Frase do topo: "Pra reunir quem você ama, com vista pra serra." (o Kelvin não gostou de "só pro seu grupo").
+- Casamento (10/12/2026, pedido do Kelvin): nunca escrever "mini casamento" nem palavras que diminuam o sonho (pequeno, simples). Tom: o grande dia, o sonho do casal, a serra de cenário.
 - `docs/planejamento.md` — os 6 documentos.
 
 ## Confirmado (Instagram e site antigo sitiorecantoalmeida.netlify.app)
