@@ -14,6 +14,7 @@ Feito com a receita `site-clinica-premium` (site da Val) adaptada para hospedage
   - Um funil só: consulta rápida do topo → consulta completa (calendário + formulário) → WhatsApp. O planejador não manda mais WhatsApp direto: "Levar meu plano pra consulta" marca ocasião e pessoas e escreve o plano em "Observações".
   - Ocasiões iguais em todo o site: Casamento, Batismo e igreja, Aniversário e festa, Família e amigos, Empresa (+ Outro). Os chips do topo abrem a aba certa em Eventos.
   - Planejador: roteiro próprio para 1 noite, 2 noites e 3+ (`ROT[ocasião][1|2]`); no celular, resumo fixo (`.plan-mini`) some quando o roteiro aparece.
+  - "Mandar pro grupo" (10/12/2026, ideia adaptada do site da JFA): botão no planejador que abre o WhatsApp sem número fixo, com o roteiro e o link do site, pra pessoa mandar ao grupo da família ou da igreja.
   - Calendário: datas de `BLOQUEIOS` riscadas, fins de semana em amarelo-claro, resumo "sex → dom · 2 noites", botão "Próximo fim de semana", legenda.
   - Acessibilidade: erros ligados aos campos (`aria-invalid`), botão "Pausar as fotos", movimento reduzido para tudo, link com #âncora abre na seção. Laranja escurecido para `#ad4707` (contraste).
   - Fica pro dono confirmar: eventos, batismo na piscina, roupa de cama, carvão, 25 ou 30 pessoas.

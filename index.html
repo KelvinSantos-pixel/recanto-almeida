@@ -689,6 +689,7 @@
   .po-cta{display:flex;flex-wrap:wrap;gap:.6rem}
   .plan-out .btn-line{color:var(--cream);background:transparent;border-color:rgba(251,246,232,.35)}
   .plan-out .btn-line:hover{color:#fff;border-color:var(--gold)}
+  #po-share svg{flex-shrink:0}
   @media (max-width:860px){.plan-grid{grid-template-columns:minmax(0,1fr)}.plan-out{position:static}}
   @media (max-width:560px){.po-cta .btn{flex:1 1 100%;justify-content:center}.po-days li{grid-template-columns:1fr;gap:.1rem}}
 
@@ -997,8 +998,8 @@
           <ol class="po-days" id="po-days"></ol>
           <div class="po-tips" id="po-tips"></div>
           <details class="po-bring"><summary>O que levar <span id="po-count"></span></summary><ul id="po-list"></ul></details>
-          <div class="po-cta"><a class="btn btn-primary" id="po-dates" href="#consulta">Levar meu plano pra consulta</a></div>
-          <p class="po-note">O plano entra na sua consulta e segue junto no WhatsApp.</p>
+          <div class="po-cta"><a class="btn btn-primary" id="po-dates" href="#consulta">Levar meu plano pra consulta</a><a class="btn btn-line" id="po-share" href="https://api.whatsapp.com/send" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Mandar pro grupo</a></div>
+          <p class="po-note">Quem vai decidir junto? Mande o roteiro pro grupo da família ou da igreja pelo WhatsApp. Depois é só levar o plano pra consulta.</p>
         </article>
       </div>
     </div>
@@ -1455,6 +1456,12 @@
     if (v.oc === 'Empresa') lista.push('Notebook, extensão e material da reunião');
     $('po-list').innerHTML = lista.map((t, i) => `<li><label><input type="checkbox"> ${t}</label></li>`).join('');
     $('po-count').textContent = `(${lista.length} itens)`;
+    const site = (document.querySelector('link[rel=canonical]') || location).href.split('#')[0];
+    const grupo = [`Olha que lugar pra gente: o Recanto Almeida, um sítio inteiro em Azurita, a 50 min de BH, com piscina aquecida, churrasqueira e vista pra serra.`, '',
+      `*${v.oc === 'Casamento' ? 'O casamento dos sonhos, na serra' : TIT[v.oc]}* (${v.pes} pessoas, ${v.noites === 3 ? '3 noites ou mais' : v.noites + (v.noites > 1 ? ' noites' : ' noite')})`,
+      ...passos.map((t, i) => `${i + 1}º dia: ${t.replace(/ \(combine com a gente\)/, '')}`), '',
+      `Fotos e datas livres: ${site}`, '', 'O que vocês acham?'].join('\n');
+    $('po-share').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(grupo)}`;
 
   }
   ['input','change'].forEach(ev => plan.addEventListener(ev, plDraw));
