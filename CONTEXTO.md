@@ -3,10 +3,14 @@
 Sítio de aluguel de temporada em Azurita, Mateus Leme (MG), a ~50 min de BH. Instagram @recanto.almeida.mg.
 Feito com a receita `site-clinica-premium` (site da Val) adaptada para hospedagem.
 
+## Repositório
+- GitHub `KelvinSantos-pixel/recanto-almeida` (privado), ramo `main`. Ainda sem GitHub Pages: publicar só com o "sim" do Kelvin.
+
 ## Onde está cada coisa
 - `index.html` — site inteiro (CSS e JS dentro). WhatsApp e datas bloqueadas no topo do `<script>` final (`WA`, `BLOQUEIOS`).
 - Topo: foto em tela inteira (`img/hero-piscina.webp`), igual ao topo atual do site da Val (bloco CSS "topo com a foto em tela inteira"). No celular o texto fica branco sobre a foto.
 - `img/` — fotos recortadas dos posts do Instagram e do site antigo (sem o texto por cima). `og.jpg` = imagem de compartilhamento.
+- `midia/` — vídeos do Instagram: `passeio.mp4` (43 s, com som ao tocar) e `cafezinho.mp4` (pôr do sol em loop, sem som). Ficaram de fora: o vídeo da estrada (câmera de segurança) e os 2 reels de dezembro que dizem "até 25 pessoas" (a bio e o site dizem 30; confirmar).
 - `fonts/` — Fraunces e Figtree (@fontsource-variable).
 - `docs/planejamento.md` — os 6 documentos.
 
