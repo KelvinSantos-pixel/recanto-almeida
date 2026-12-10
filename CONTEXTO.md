@@ -4,7 +4,8 @@ Sítio de aluguel de temporada em Azurita, Mateus Leme (MG), a ~50 min de BH. In
 Feito com a receita `site-clinica-premium` (site da Val) adaptada para hospedagem.
 
 ## Repositório
-- GitHub `KelvinSantos-pixel/recanto-almeida` (privado), ramo `main`. Ainda sem GitHub Pages: publicar só com o "sim" do Kelvin.
+- GitHub `KelvinSantos-pixel/recanto-almeida` (público), ramo `main`. No ar pelo GitHub Pages desde 09/12/2026: https://kelvinsantos-pixel.github.io/recanto-almeida/ (publicado com o "sim" do Kelvin). Todo push na `main` atualiza o site.
+- 17 verificações feitas em 09/12/2026: aviso de privacidade no rodapé; sem cookies, rastreadores ou pedidos a outros servidores; fotos e vídeos são do próprio Instagram do sítio; avaliações reais do Google.
 
 ## Onde está cada coisa
 - `index.html` — site inteiro (CSS e JS dentro). WhatsApp e datas bloqueadas no topo do `<script>` final (`WA`, `BLOQUEIOS`).
