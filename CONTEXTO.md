@@ -12,6 +12,7 @@ Feito com a receita `site-clinica-premium` (site da Val) adaptada para hospedage
 - Layout próprio (09/12/2026, pedido do Kelvin: diferente da Val e mais útil pra quem aluga). Só a bolinha e a barra do WhatsApp continuam iguais às da Val.
   - Topo: foto na largura toda + cartão "Consulte sua data" (entrada, saída, pessoas → WhatsApp). Ele preenche também a consulta completa e o calendário.
   - Espaços: grade de fotos (`.bento`) + "O que tem no sítio" (`.amenities`), com a coluna "Pergunte antes" para o que não está confirmado.
+  - Eventos (`#eventos`, 09/12/2026): abas Casamento, Batismo e igreja, Aniversário e festa, Família e amigos, Empresa. Cada aba tem foto, lista, "ideia de roteiro" e botão que marca a ocasião na consulta. A ocasião também está na consulta rápida (`#q-oc`) e nos motivos do formulário. Falta o dono confirmar que aceita eventos e batismo na piscina.
   - Como chegar: botões de rota no Google Maps e Waze; vídeo do pôr do sol no lugar da foto.
   - Consulta: calendário (`#cal`) com as datas de `BLOQUEIOS` riscadas; tocar na entrada e na saída preenche o formulário.
 - `img/` — fotos recortadas dos posts do Instagram e do site antigo (sem o texto por cima). `og.jpg` = imagem de compartilhamento.
