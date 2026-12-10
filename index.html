@@ -18,11 +18,12 @@
 <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   document.documentElement.classList.add('js');
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  const toTop = () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; };
-  addEventListener('DOMContentLoaded', toTop); addEventListener('load', toTop);
-  addEventListener('pageshow', e => { if (e.persisted) toTop(); });
+  // sem #âncora, abre no topo; com #âncora (link do Instagram, por exemplo), vai direto pra seção; na volta do WhatsApp, fica onde estava
+  if (!location.hash) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const toTop = () => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; };
+    addEventListener('DOMContentLoaded', toTop, {once:true});
+  }
 </script>
 <script type="application/ld+json">
 {
@@ -48,7 +49,7 @@
   @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-display-latin-wght-italic.woff2) format('woff2')}
   @font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2-variations')}
   :root{
-    --cream:#fbf6e8; --sand:#f0ead6; --clay:#dcd3b4; --barro:#c4520a; --barro-deep:#1d4a38;
+    --cream:#fbf6e8; --sand:#f0ead6; --clay:#dcd3b4; --barro:#ad4707; --barro-deep:#1d4a38;
     --ink:#142526; --muted:#4f5d56; --gold:#f7b52c; --gold-deep:#a8700a; --leaf:#4f7a2c; --leaf-soft:#e5eed9; --white:#fffdf6;
     --display:'Playfair Display', Georgia, 'Times New Roman', serif; --text:'Figtree', system-ui, sans-serif;
     --r-lg:36px; --pad-card:10px;
@@ -83,8 +84,8 @@
   .btn-primary:hover{background:linear-gradient(in oklch 120deg, oklch(45% .14 170), oklch(34% .1 170))}
   .btn-line{border:1px solid var(--line);color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   .btn-line:hover{border-color:var(--barro);color:var(--barro-deep)}
-  .btn-wa{background:#1f9d55;color:#fff}
-  .btn-wa:hover{background:#17803f}
+  .btn-wa{background:#0f7a3f;color:#fff}
+  .btn-wa:hover{background:#0b6332}
 
   /* cabeçalho */
   header{position:fixed;inset:0 0 auto;z-index:50;padding:18px 0;transition:background .35s, padding .35s, box-shadow .35s}
@@ -691,6 +692,40 @@
   @media (max-width:860px){.plan-grid{grid-template-columns:minmax(0,1fr)}.plan-out{position:static}}
   @media (max-width:560px){.po-cta .btn{flex:1 1 100%;justify-content:center}.po-days li{grid-template-columns:1fr;gap:.1rem}}
 
+  /* revisão impeccable (10/12/2026) */
+  p,li,figcaption,blockquote,dd{text-wrap:pretty}
+  .occasions a{font-size:.8rem;font-weight:600;letter-spacing:.02em;padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);color:#fff;transition:background var(--t-quick) var(--ease)}
+  .occasions a:hover{background:rgba(255,255,255,.3)}
+  .rail-pause{display:block;margin:0 0 .8rem auto;margin-right:5vw;font:inherit;font-size:.82rem;font-weight:600;color:var(--barro-deep);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;cursor:pointer;min-height:40px}
+  .rail-pause:hover{background:var(--sand)}
+  .ev-pic figcaption{background:oklch(18% .05 170 / .78)}
+  @media (max-width:420px){.dia-b{font-size:.75rem}.dia-b b{font-size:1rem}}
+  .form-steps{list-style:none;padding:0;margin:0 0 .8rem;display:grid;gap:.45rem}
+  .form-steps li{display:flex;gap:.6rem;align-items:baseline;font-size:.88rem;color:var(--muted)}
+  .form-steps b{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:var(--barro-deep);font-size:.75rem}
+  .form-price{font-size:.88rem;color:var(--ink);background:var(--sand);border-radius:14px;padding:.7rem .9rem;margin-bottom:1rem}
+  .cal-sum{font-size:.9rem;font-weight:600;color:var(--barro-deep);margin-top:.7rem}
+  .cal-sum:empty{display:none}
+  .cal-legend{gap:.4rem 1rem}
+  .cal-legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .cal-legend .lg{margin:0}
+  .lg-open{background:var(--white);border:1.5px solid oklch(80% .08 85)}
+  .cal-d.we:not(:disabled):not(.sel){background:oklch(96% .04 85)}
+  .cal-d.we:not(:disabled):not(.sel):hover{background:var(--sand)}
+  .cal-wd.we{color:var(--barro)}
+  .cal-quick{margin-top:.8rem;font:inherit;font-size:.86rem;font-weight:600;color:var(--barro-deep);background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:.55rem 1rem;cursor:pointer;min-height:40px}
+  .cal-quick:hover{background:var(--sand)}
+  .po-note{font-size:.8rem;color:rgba(251,246,232,.65);margin-top:.7rem}
+  .plan-mini{display:none}
+  @media (max-width:860px){
+    .plan-mini{display:flex;position:sticky;top:74px;z-index:6;align-items:center;gap:.6rem;background:var(--ink);color:var(--cream);border-radius:16px;padding:.7rem 1rem;box-shadow:0 12px 24px -14px rgba(0,0,0,.5);font-size:.82rem}
+    .plan-mini b{font-family:var(--display);font-weight:500;font-size:1rem;color:#fff}
+    .plan-mini span{color:rgba(251,246,232,.7)}
+    .plan-mini.off{opacity:0;pointer-events:none}
+    .plan-mini{transition:opacity var(--t-quick) var(--ease)}
+    .plan-mini i{margin-left:auto;font-style:normal;color:var(--gold);font-size:1.1rem}
+  }
+
   /* rota */
   .route-btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
   .sunset{aspect-ratio:4/5}
@@ -729,6 +764,8 @@
     .arch img{animation:fadeIn .8s var(--ease) both}
     .contact{clip-path:none}
     .hero-copy,.hero-art{transform:none;opacity:1}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .dia-pics img{transform:none}
   }
 </style>
 </head>
@@ -740,10 +777,7 @@
     <button class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <div class="menu" id="menu">
       <a href="#fotos">O sítio</a>
-      <a href="#espacos">Espaços</a>
       <a href="#eventos">Eventos</a>
-      <a href="#planejar">Planejar</a>
-      <a href="#avaliacoes">Avaliações</a>
       <a href="#chegar">Como chegar</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#consulta" class="btn btn-primary">Consultar data</a>
@@ -759,20 +793,20 @@
         <p class="place"><b>50 min de BH</b> Azurita · Mateus Leme, MG</p>
         <h1><span class="ln"><span>Pra reunir</span></span><span class="ln"><span>quem você ama,</span></span><span class="ln"><span><em>com vista pra serra.</em></span></span></h1>
         <p class="lead">Pra festa, aniversário, encontro da igreja, mini casamento ou fim de semana em família. Piscina aquecida com vista pras montanhas, churrasqueira, cozinha completa e espaço para até 30 pessoas, a 50 minutos de BH.</p>
-        <p class="occasions"><span>Casamentos</span><span>Batismos</span><span>Aniversários</span><span>Festas</span><span>Igrejas</span><span>Família</span></p>
+        <p class="occasions" aria-label="Ocasiões"><a href="#eventos" data-tab="casamento">Casamento</a><a href="#eventos" data-tab="batismo">Batismo e igreja</a><a href="#eventos" data-tab="festa">Aniversário e festa</a><a href="#eventos" data-tab="familia">Família e amigos</a><a href="#eventos" data-tab="empresa">Empresa</a></p>
         <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%ADtio+Recanto+Almeida+Azurita+Mateus+Leme" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>15 avaliações no Google</span></a>
       </div>
       <form class="quick" id="quick" novalidate aria-labelledby="t-quick">
         <h2 id="t-quick">Sua data está livre?</h2>
-        <p class="quick-sub">Resposta com disponibilidade e valor pelo WhatsApp.</p>
+        <p class="quick-sub">A resposta chega no seu WhatsApp, com disponibilidade e valor.</p>
         <div class="q-dates">
           <label>Entrada<input type="date" id="q-in"></label>
           <label>Saída<input type="date" id="q-out"></label>
         </div>
-        <label>Ocasião<select id="q-oc"><option value="">Escolha</option><option>Encontro de família</option><option>Casamento</option><option>Batismo / grupo da igreja</option><option>Aniversário / festa</option><option>Empresa</option><option>Amigos</option><option>Descanso / casal</option></select></label>
+        <label>Ocasião<select id="q-oc"><option value="">Escolha</option><option>Casamento</option><option>Batismo e igreja</option><option>Aniversário e festa</option><option>Família e amigos</option><option>Empresa</option><option>Outro</option></select></label>
         <label>Pessoas <small>(até 30)</small><input type="number" id="q-pes" min="1" max="30" inputmode="numeric" placeholder="Ex.: 15"></label>
         <p class="q-err" id="q-err" role="alert"></p>
-        <a href="#" class="btn btn-wa q-go" id="q-go" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Ver disponibilidade</a>
+        <a href="#" class="btn btn-wa q-go" id="q-go" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Perguntar no WhatsApp</a>
         <a href="#consulta" class="quick-more">Ver o calendário e a consulta completa ↓</a>
       </form>
     </div>
@@ -794,6 +828,7 @@
         <p>Arraste para o lado ou toque na foto para ver maior.</p>
       </div>
     </div>
+    <button type="button" class="rail-pause" id="rail-pause" aria-pressed="false">Pausar as fotos</button>
     <div class="rail" aria-label="Fotos do sítio">
       <figure class="shot" tabindex="0" data-title="Piscina aquecida" data-desc="Piscina com espreguiçadeiras e deck de madeira, de frente pras montanhas. O aquecimento é pedido com 48h de antecedência." data-msg="Olá! Vi a piscina no site e quero consultar uma data no Recanto Almeida."><img src="img/piscina.webp" alt="Piscina azul com espreguiçadeiras e deck de madeira" loading="lazy"><figcaption><b>Piscina aquecida</b>com vista pro vale</figcaption></figure>
       <figure class="shot" tabindex="0" data-title="Pôr do sol" data-desc="O fim de tarde aqui é um programa por si só. Esse pôr do sol você só encontra no Recanto." data-msg="Olá! Quero ver esse pôr do sol de perto. Pode me passar datas e valores?"><img src="img/por-do-sol.webp" alt="Pôr do sol laranja sobre a serra vista do sítio" loading="lazy"><figcaption><b>Pôr do sol</b>visto da varanda</figcaption></figure>
@@ -827,38 +862,20 @@
     <div class="wrap">
       <div class="ev-head">
         <h2 id="t-dia">Um dia no <em>Recanto</em></h2>
-        <p>Arraste a linha do tempo ou toque num horário e sinta como passa um dia aqui.</p>
+        <p>Toque num horário e sinta como passa um dia aqui.</p>
       </div>
       <div class="dia-card">
         <div class="dia-pics"><img src="img/mirante.webp" alt="Mirante de madeira com poltronas e vista da serra" loading="lazy" class="on" data-i="0"><img src="img/churrasqueira.webp" alt="Churrasqueira de tijolos com bancada e geladeira" loading="lazy" class="" data-i="1"><img src="img/piscina-2.webp" alt="Piscina com espreguiçadeiras e deck de madeira" loading="lazy" class="" data-i="2"><img src="img/por-do-sol.webp" alt="Pôr do sol alaranjado atrás da serra" loading="lazy" class="" data-i="3"><img src="img/sinuca.webp" alt="Mesa de sinuca na área coberta" loading="lazy" class="" data-i="4"></div>
         <div class="dia-side">
           <div class="dia-texts" aria-live="polite"><div class="dia-t on" data-i="0"><span class="dia-h">7h · Manhã</span><h3>Café no mirante</h3><p>A serra ainda acordando e o silêncio que BH não tem. Leve a garrafa de café e escolha uma poltrona.</p></div><div class="dia-t" data-i="1" hidden><span class="dia-h">12h · Almoço</span><h3>Churrasco na brasa</h3><p>Alguém assume a churrasqueira, o resto se espalha pelas mesas longas na área coberta.</p></div><div class="dia-t" data-i="2" hidden><span class="dia-h">15h · Tarde</span><h3>Piscina e campo</h3><p>Os adultos na piscina aquecida, a criançada no campo com gol e vôlei. Ninguém olha o relógio.</p></div><div class="dia-t" data-i="3" hidden><span class="dia-h">18h · Pôr do sol</span><h3>O céu pega fogo</h3><p>O programa mais esperado do dia: o sol descendo atrás da serra, visto daqui.</p></div><div class="dia-t" data-i="4" hidden><span class="dia-h">21h · Noite</span><h3>Sinuca e conversa</h3><p>Partida de sinuca, rede na varanda e aquela conversa que não acaba.</p></div></div>
-          <label class="dia-range"><span class="sr-only">Hora do dia</span><input type="range" id="dia-r" min="0" max="4" step="1" value="0" aria-valuetext="7h, Manhã"></label>
+          
           <div class="dia-bs" role="group" aria-label="Horários"><button type="button" class="dia-b" data-i="0" aria-pressed="true"><b>7h</b>Manhã</button><button type="button" class="dia-b" data-i="1" aria-pressed="false"><b>12h</b>Almoço</button><button type="button" class="dia-b" data-i="2" aria-pressed="false"><b>15h</b>Tarde</button><button type="button" class="dia-b" data-i="3" aria-pressed="false"><b>18h</b>Pôr do sol</button><button type="button" class="dia-b" data-i="4" aria-pressed="false"><b>21h</b>Noite</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="espacos" aria-labelledby="t-espacos">
-    <div class="wrap">
-      <div class="spaces-head">
-        <h2 id="t-espacos">Tudo dentro <em>da porteira</em></h2>
-        <p>A casa, a piscina e o campo na mesma propriedade. É só chegar, abrir a porta e aproveitar.</p>
-      </div>
-      <div class="bento">
-        <a class="tile t-big" href="#fotos" data-reveal><img src="img/piscina-2.webp" alt="Piscina com espreguiçadeiras e deck de madeira" loading="lazy"><span><b>Piscina aquecida</b>com vista pras montanhas · aquecimento sob pedido, 48h antes</span></a>
-        <a class="tile" href="#fotos" data-reveal><img src="img/churrasqueira.webp" alt="Churrasqueira de tijolos com bancada e geladeira" loading="lazy"><span><b>Churrasqueira</b>bancada e geladeira do lado</span></a>
-        <a class="tile" href="#fotos" data-reveal><img src="img/cozinha.webp" alt="Cozinha equipada e sala de refeições" loading="lazy"><span><b>Cozinha completa</b>fogão, geladeira e utensílios</span></a>
-        <a class="tile" href="#fotos" data-reveal><img src="img/sinuca.webp" alt="Mesa de sinuca na área coberta" loading="lazy"><span><b>Sinuca</b>e mesas longas na área coberta</span></a>
-        <a class="tile" href="#fotos" data-reveal><img src="img/mirante-2.webp" alt="Mirante de madeira com poltronas e vista" loading="lazy"><span><b>Mirante</b>deck com vista pra serra</span></a>
-        <a class="tile t-wide" href="#fotos" data-reveal><img src="img/suite.webp" alt="Suíte de casal com cama, TV e janela" loading="lazy"><span><b>Quartos</b>suíte de casal, dormitório coletivo e quartos com TV</span></a>
-        <a class="tile t-wide" href="#fotos" data-reveal><img src="img/casa-redes.webp" alt="Varanda com redes e gramado com gol" loading="lazy"><span><b>Campo, vôlei e redes</b>gramado pras crianças, do lado da casa</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="amenities" aria-labelledby="t-tem">
+  <section class="amenities" id="espacos" aria-labelledby="t-tem">
     <div class="wrap">
       <h2 id="t-tem">O que tem <em>no sítio</em></h2>
       <p class="amen-lead">Pra você planejar a estadia sem surpresa.</p>
@@ -894,11 +911,11 @@
       <div class="ev-tabs" role="tablist" aria-label="Tipos de evento"><button type="button" role="tab" id="tab-casamento" aria-controls="ev-casamento" aria-selected="true" tabindex="0">Casamento</button><button type="button" role="tab" id="tab-batismo" aria-controls="ev-batismo" aria-selected="false" tabindex="-1">Batismo e igreja</button><button type="button" role="tab" id="tab-festa" aria-controls="ev-festa" aria-selected="false" tabindex="-1">Aniversário e festa</button><button type="button" role="tab" id="tab-familia" aria-controls="ev-familia" aria-selected="false" tabindex="-1">Família e amigos</button><button type="button" role="tab" id="tab-empresa" aria-controls="ev-empresa" aria-selected="false" tabindex="-1">Empresa</button></div>
       <div class="ev-panels">
         <div class="ev-panel" role="tabpanel" id="ev-casamento" aria-labelledby="tab-casamento">
-          <figure class="ev-pic"><img src="img/mirante-2.webp" alt="Mirante de madeira com poltronas e vista para a serra" loading="lazy"><figcaption>Até 30 pessoas · sítio só pra vocês</figcaption></figure>
+          <figure class="ev-pic"><img src="img/varanda-serra.webp" alt="Pérgola de madeira com vista aberta para a serra" loading="lazy"><figcaption>Até 30 pessoas · sítio só pra vocês</figcaption></figure>
           <div class="ev-body">
             <h3>Diga sim com a serra <em>de testemunha</em></h3>
-            <p>Um mini casamento para até 30 convidados, com o sítio só pra vocês do sábado ao domingo. Nada de salão alugado por hora: a festa termina e todo mundo já está em casa.</p>
-            <ul class="ev-list"><li>Cerimônia no mirante ou no jardim, com o pôr do sol ao fundo</li><li>Recepção nas mesas longas da área coberta</li><li>Noivos na suíte de casal, família nos outros quartos</li><li>Domingo de piscina aquecida pra fechar</li></ul>
+            <p>Um mini casamento para até 30 convidados, com o sítio só pra vocês de sexta a domingo. Nada de salão alugado por hora: a festa termina e todo mundo já está em casa.</p>
+            <ul class="ev-list"><li>Cerimônia no mirante ou no jardim, com o pôr do sol ao fundo (combine com a gente)</li><li>Recepção nas mesas longas da área coberta</li><li>Noivos na suíte de casal, família nos outros quartos</li><li>Domingo de piscina aquecida pra fechar</li></ul>
             <p class="ev-roteiro-t">Ideia de roteiro</p>
             <ol class="ev-roteiro"><li><b>Sexta</b>chegada e decoração</li><li><b>Sábado</b>cerimônia no fim da tarde e festa</li><li><b>Domingo</b>almoço e piscina</li></ol>
             <div class="ev-cta"><a href="#consulta" class="btn btn-primary ev-go" data-motivo="Casamento">Consultar data para casamento</a><a class="btn btn-line wa-link" data-msg="Olá! Vim pelo site e quero fazer um evento no Recanto Almeida: casamento. Pode me passar datas e valores?">Falar no WhatsApp</a></div>
@@ -908,33 +925,33 @@
           <figure class="ev-pic"><img src="img/piscina.webp" alt="Piscina com deck de madeira e montanhas ao fundo" loading="lazy"><figcaption>Até 30 pessoas · sítio só pra vocês</figcaption></figure>
           <div class="ev-body">
             <h3>Batismo, louvor e comunhão <em>no mesmo lugar</em></h3>
-            <p>Espaço pra igreja inteira passar o fim de semana junta: louvor ao ar livre, almoço em mesas longas e quartos pra todo mundo dormir.</p>
+            <p>Pro grupo de jovens, a célula ou o retiro da liderança, até 30 pessoas: louvor ao ar livre, almoço em mesas longas e quartos pra todo mundo dormir.</p>
             <ul class="ev-list"><li>Piscina aquecida pra celebração do batismo (combine com a gente)</li><li>Gramado e mirante pra louvor e oração</li><li>Cozinha completa pras irmãs e irmãos que cozinham juntos</li><li>Dormitório coletivo pro grupo de jovens</li></ul>
             <p class="ev-roteiro-t">Ideia de roteiro</p>
             <ol class="ev-roteiro"><li><b>Sábado</b>chegada, louvor e churrasco</li><li><b>Domingo cedo</b>culto e batismo</li><li><b>Domingo</b>almoço de comunhão</li></ol>
-            <div class="ev-cta"><a href="#consulta" class="btn btn-primary ev-go" data-motivo="Batismo / grupo da igreja">Consultar data para batismo</a><a class="btn btn-line wa-link" data-msg="Olá! Vim pelo site e quero fazer um evento no Recanto Almeida: batismo e igreja. Pode me passar datas e valores?">Falar no WhatsApp</a></div>
+            <div class="ev-cta"><a href="#consulta" class="btn btn-primary ev-go" data-motivo="Batismo e igreja">Consultar data para batismo</a><a class="btn btn-line wa-link" data-msg="Olá! Vim pelo site e quero fazer um evento no Recanto Almeida: batismo e igreja. Pode me passar datas e valores?">Falar no WhatsApp</a></div>
           </div>
         </div>
         <div class="ev-panel" role="tabpanel" id="ev-festa" aria-labelledby="tab-festa" hidden>
-          <figure class="ev-pic"><img src="img/churrasqueira.webp" alt="Churrasqueira de tijolos com bancada e geladeira" loading="lazy"><figcaption>Até 30 pessoas · sítio só pra vocês</figcaption></figure>
+          <figure class="ev-pic"><img src="img/hero-casa.webp" alt="Casa do sítio com gramado, jardim e fonte na frente" loading="lazy"><figcaption>Até 30 pessoas · sítio só pra vocês</figcaption></figure>
           <div class="ev-body">
             <h3>Uma festa que vira <em>fim de semana</em></h3>
-            <p>Aniversário de 15, 40 ou 80 anos, chá revelação ou bodas: a festa não acaba à meia-noite, porque os convidados dormem aqui.</p>
-            <ul class="ev-list"><li>Churrasqueira com bancada e geladeira do lado</li><li>Sinuca e mesas longas pra festa</li><li>Piscina e campo pras crianças</li><li>Até 30 pessoas dormindo no sítio</li></ul>
+            <p>Aniversário de 15, 40 ou 80 anos, chá revelação ou bodas: ninguém precisa pegar estrada no fim da festa, porque os convidados dormem aqui. Horário de som, combine com a gente.</p>
+            <ul class="ev-list"><li>Churrasqueira com bancada e geladeira do lado</li><li>Sinuca e mesas longas pra festa (buffet e decoração: combine com a gente)</li><li>Piscina e campo pras crianças</li><li>Até 30 pessoas dormindo no sítio</li></ul>
             <p class="ev-roteiro-t">Ideia de roteiro</p>
             <ol class="ev-roteiro"><li><b>Sábado</b>festa e churrasco</li><li><b>Noite</b>sinuca e conversa na varanda</li><li><b>Domingo</b>piscina e almoço</li></ol>
-            <div class="ev-cta"><a href="#consulta" class="btn btn-primary ev-go" data-motivo="Aniversário / festa">Consultar data para aniversário</a><a class="btn btn-line wa-link" data-msg="Olá! Vim pelo site e quero fazer um evento no Recanto Almeida: aniversário e festa. Pode me passar datas e valores?">Falar no WhatsApp</a></div>
+            <div class="ev-cta"><a href="#consulta" class="btn btn-primary ev-go" data-motivo="Aniversário e festa">Consultar data para aniversário</a><a class="btn btn-line wa-link" data-msg="Olá! Vim pelo site e quero fazer um evento no Recanto Almeida: aniversário e festa. Pode me passar datas e valores?">Falar no WhatsApp</a></div>
           </div>
         </div>
         <div class="ev-panel" role="tabpanel" id="ev-familia" aria-labelledby="tab-familia" hidden>
-          <figure class="ev-pic"><img src="img/casa-redes.webp" alt="Varanda com redes e gramado com gol" loading="lazy"><figcaption>Até 30 pessoas · sítio só pra vocês</figcaption></figure>
+          <figure class="ev-pic"><img src="img/campo.webp" alt="Casa com varanda coberta, redes e gramado" loading="lazy"><figcaption>Até 30 pessoas · sítio só pra vocês</figcaption></figure>
           <div class="ev-body">
             <h3>Todo mundo junto, <em>sem pressa</em></h3>
             <p>O encontro dos primos, o fim de semana com os avós, o feriado com a turma. Cada um acha o seu canto e a mesa junta todo mundo.</p>
             <ul class="ev-list"><li>Redes e cadeira suspensa na varanda</li><li>Campo com gol e vôlei</li><li>Cozinha completa pra receita da vó</li><li>Mirante pro café da manhã</li></ul>
             <p class="ev-roteiro-t">Ideia de roteiro</p>
             <ol class="ev-roteiro"><li><b>Sexta</b>chegada antes do sol descer</li><li><b>Sábado</b>piscina, campo e churrasco</li><li><b>Domingo</b>café no mirante</li></ol>
-            <div class="ev-cta"><a href="#consulta" class="btn btn-primary ev-go" data-motivo="Encontro de família">Consultar data para família</a><a class="btn btn-line wa-link" data-msg="Olá! Vim pelo site e quero fazer um evento no Recanto Almeida: família e amigos. Pode me passar datas e valores?">Falar no WhatsApp</a></div>
+            <div class="ev-cta"><a href="#consulta" class="btn btn-primary ev-go" data-motivo="Família e amigos">Consultar data para família</a><a class="btn btn-line wa-link" data-msg="Olá! Vim pelo site e quero fazer um evento no Recanto Almeida: família e amigos. Pode me passar datas e valores?">Falar no WhatsApp</a></div>
           </div>
         </div>
         <div class="ev-panel" role="tabpanel" id="ev-empresa" aria-labelledby="tab-empresa" hidden>
@@ -942,7 +959,7 @@
           <div class="ev-body">
             <h3>Confraternização e equipe <em>fora do escritório</em></h3>
             <p>A 50 minutos de BH: dá pra fazer a confraternização de fim de ano, um dia de planejamento ou integração da equipe.</p>
-            <ul class="ev-list"><li>Mesas longas na área coberta pra reunir o time</li><li>Churrasqueira e cozinha completa</li><li>Piscina, sinuca e campo pro intervalo</li><li>Sítio exclusivo, sem outro grupo</li></ul>
+            <ul class="ev-list"><li>Mesas longas na área coberta pra reunir o time (combine o formato com a gente)</li><li>Churrasqueira e cozinha completa</li><li>Piscina, sinuca e campo pro intervalo</li><li>Sítio exclusivo, sem outro grupo</li></ul>
             <p class="ev-roteiro-t">Ideia de roteiro</p>
             <ol class="ev-roteiro"><li><b>Manhã</b>chegada e reunião</li><li><b>Tarde</b>churrasco e piscina</li><li><b>Fim do dia</b>pôr do sol no mirante</li></ol>
             <div class="ev-cta"><a href="#consulta" class="btn btn-primary ev-go" data-motivo="Empresa">Consultar data para empresa</a><a class="btn btn-line wa-link" data-msg="Olá! Vim pelo site e quero fazer um evento no Recanto Almeida: empresa. Pode me passar datas e valores?">Falar no WhatsApp</a></div>
@@ -957,11 +974,12 @@
     <div class="wrap">
       <div class="ev-head">
         <h2 id="t-plan">Monte sua <em>estadia</em></h2>
-        <p>Responda 4 perguntas e receba um roteiro e a lista do que levar. Se gostar, manda pra gente com um toque.</p>
+        <p>Responda 4 perguntas e veja um roteiro e a lista do que levar. Depois é só levar o plano pra consulta.</p>
       </div>
       <div class="plan-grid">
+        <a class="plan-mini" href="#po"><b id="pm-t"></b><span id="pm-m"></span><i aria-hidden="true">↓</i></a>
         <form class="plan-form" id="plan" novalidate>
-          <fieldset><legend><span class="pl-n">1</span>Qual a ocasião?</legend><div class="pills pl-pills"><input type="radio" name="pl-oc" id="pl0" value="Encontro de família" checked><label for="pl0">Encontro de família</label><input type="radio" name="pl-oc" id="pl1" value="Casamento"><label for="pl1">Casamento</label><input type="radio" name="pl-oc" id="pl2" value="Batismo / grupo da igreja"><label for="pl2">Batismo / grupo da igreja</label><input type="radio" name="pl-oc" id="pl3" value="Aniversário / festa"><label for="pl3">Aniversário / festa</label><input type="radio" name="pl-oc" id="pl4" value="Empresa"><label for="pl4">Empresa</label><input type="radio" name="pl-oc" id="pl5" value="Amigos"><label for="pl5">Amigos</label><input type="radio" name="pl-oc" id="pl6" value="Descanso / casal"><label for="pl6">Descanso / casal</label></div></fieldset>
+          <fieldset><legend><span class="pl-n">1</span>Qual a ocasião?</legend><div class="pills pl-pills"><input type="radio" name="pl-oc" id="pl0" value="Casamento"><label for="pl0">Casamento</label><input type="radio" name="pl-oc" id="pl1" value="Batismo e igreja"><label for="pl1">Batismo e igreja</label><input type="radio" name="pl-oc" id="pl2" value="Aniversário e festa"><label for="pl2">Aniversário e festa</label><input type="radio" name="pl-oc" id="pl3" value="Família e amigos" checked><label for="pl3">Família e amigos</label><input type="radio" name="pl-oc" id="pl4" value="Empresa"><label for="pl4">Empresa</label></div></fieldset>
           <fieldset><legend><span class="pl-n">2</span>Quantas pessoas? <output id="pl-pes-o">15</output></legend>
             <input type="range" id="pl-pes" min="2" max="30" value="15" aria-describedby="pl-pes-h"><small id="pl-pes-h" class="pl-h">De 2 a 30 pessoas</small></fieldset>
           <fieldset><legend><span class="pl-n">3</span>Quantas noites?</legend>
@@ -972,68 +990,17 @@
             <label class="tog"><input type="checkbox" id="pl-chur" checked><span>Churrasco</span></label>
           </fieldset>
         </form>
-        <article class="plan-out" aria-live="polite">
+        <article class="plan-out" id="po" aria-live="polite">
           <p class="po-kicker">Seu plano no Recanto</p>
           <h3 id="po-title"></h3>
           <p class="po-meta" id="po-meta"></p>
           <ol class="po-days" id="po-days"></ol>
           <div class="po-tips" id="po-tips"></div>
           <details class="po-bring"><summary>O que levar <span id="po-count"></span></summary><ul id="po-list"></ul></details>
-          <div class="po-cta">
-            <a class="btn btn-wa" id="po-wa" href="#" target="_blank" rel="noopener">Enviar meu plano no WhatsApp</a>
-            <a class="btn btn-line" id="po-dates" href="#consulta">Escolher as datas</a>
-          </div>
+          <div class="po-cta"><a class="btn btn-primary" id="po-dates" href="#consulta">Levar meu plano pra consulta</a></div>
+          <p class="po-note">O plano entra na sua consulta e segue junto no WhatsApp.</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="quote" aria-label="Por que o Recanto">
-    <div class="wrap">
-      <p class="word-light">Perto o suficiente pra ir sem planejar demais, longe o bastante pra não ouvir a cidade.</p>
-      <cite>Recanto Almeida, Azurita</cite>
-    </div>
-  </section>
-
-  <section class="reviews" id="avaliacoes" aria-labelledby="t-aval">
-    <div class="wrap">
-      <div class="reviews-head">
-        <div>
-          <h2 id="t-aval">Quem veio, <em>quer voltar</em></h2>
-          <p>Avaliações reais de hóspedes no Google.</p>
-        </div>
-        <a class="score" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%ADtio+Recanto+Almeida+Azurita+Mateus+Leme" target="_blank" rel="noopener"><b>5,0</b><span class="stars" aria-hidden="true">★★★★★</span><span>15 avaliações no Google</span></a>
-      </div>
-      <div class="rev-grid">
-        <figure class="rev glow" data-reveal><span class="stars" aria-label="5 estrelas">★★★★★</span><blockquote>“O Recanto Almeida é um lugar maravilhoso! Sítio muito limpo, organizado e aconchegante. Perfeito para descansar com a família no final de semana. O proprietário é muito atencioso e prestativo. Recomendo de olhos fechados e com certeza voltaremos!”</blockquote><figcaption><b>Marcelo B.</b>Local Guide no Google</figcaption></figure>
-        <figure class="rev glow" data-reveal><span class="stars" aria-label="5 estrelas">★★★★★</span><blockquote>“Lugar simplesmente incrível! Tudo muito aconchegante, bonito e acolhedor. O pôr do sol é perfeito e deixa o lugar ainda mais especial. Os donos são extremamente receptivos, atenciosos e simpáticos.”</blockquote><figcaption><b>Rafaela D.</b>Avaliação no Google</figcaption></figure>
-        <figure class="rev glow" data-reveal><span class="stars" aria-label="5 estrelas">★★★★★</span><blockquote>“Adorei o sítio, espaçoso, atende a grandes e pequenos eventos. Tem piscina quentinha, quartos com TV, área gourmet, área verde pras crianças e o melhor é o aconchego.”</blockquote><figcaption><b>Andrea C.</b>Local Guide no Google</figcaption></figure>
-      </div>
-      <ul class="rev-quotes" aria-label="Trechos de outras avaliações">
-        <li data-reveal>“Recomendo muito passar um final de semana vendo o pôr do sol no deck.”</li>
-        <li data-reveal>“Espaço lindo, organizado, muito bem equipado, limpíssimo. Minha família amou.”</li>
-        <li data-reveal>“Uma experiência maravilhosa e, com certeza, um lugar que pretendo voltar.”</li>
-      </ul>
-      <a class="rev-more" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%ADtio+Recanto+Almeida+Azurita+Mateus+Leme" target="_blank" rel="noopener">Ler todas as avaliações no Google →</a>
-    </div>
-  </section>
-
-  <section id="chegar" aria-labelledby="t-chegar" style="padding-top:0">
-    <div class="wrap route-grid">
-      <div>
-        <h2 id="t-chegar">50 minutos e <em>você chegou</em></h2>
-        <p>Asfalto em quase todo o caminho, pela MG-050. É perto: dá pra ir e voltar sem cansar.</p>
-        <ol class="timeline">
-          <li><h3>Saída de BH</h3><p>Anel Rodoviário, sentido oeste.</p></li>
-          <li><h3>MG-050</h3><p>Rodovia principal, sentido Itaúna.</p></li>
-          <li><h3>Azurita</h3><p>Rua Otávio J. Resende, distrito de Mateus Leme.</p></li>
-        </ol>
-        <div class="route-btns">
-          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=-20.0013473,-44.4902286" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Rota no Google Maps</a>
-          <a class="btn btn-line" href="https://waze.com/ul?ll=-20.0013473,-44.4902286&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
-        </div>
-      </div>
-      <figure class="sunset" data-reveal><video class="loopv" src="midia/cafezinho.mp4" poster="midia/cafezinho.jpg" muted loop playsinline preload="none" aria-label="Vídeo: pôr do sol visto do sítio, com a frase um cafezinho, essa vista e nenhuma pressa"></video><figcaption><b>O fim de tarde é o programa</b>Dá pra passar o dia explorando a serra e voltar pra ver o sol se pôr daqui.</figcaption></figure>
     </div>
   </section>
 
@@ -1044,9 +1011,11 @@
         <p>Toque na entrada e na saída no calendário. As datas vão pro formulário e a mensagem segue pronta pro WhatsApp.</p>
         <div class="cal" id="cal">
           <div class="cal-head"><button type="button" class="cal-nav" data-d="-1" aria-label="Mês anterior">‹</button><strong class="cal-title" aria-live="polite"></strong><button type="button" class="cal-nav" data-d="1" aria-label="Próximo mês">›</button></div>
-          <div class="cal-grid" role="grid"></div>
+          <div class="cal-grid" role="group" aria-label="Dias do mês"></div>
           <p class="cal-msg" role="status"></p>
-          <p class="cal-legend"><span class="lg lg-sel"></span>sua escolha <span class="lg lg-res"></span>já reservado</p>
+          <p class="cal-sum" id="cal-sum" aria-live="polite"></p>
+          <p class="cal-legend"><span><i class="lg lg-sel"></i>sua escolha</span><span><i class="lg lg-res"></i>já reservado</span><span><i class="lg lg-open"></i>a confirmar no WhatsApp</span></p>
+          <button type="button" class="cal-quick" id="cal-fds">Próximo fim de semana</button>
         </div>
         <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Réveillon (30/12 a 03/01) já está reservado.</b> As outras datas a gente confirma no WhatsApp.</span></p>
         <figure class="trust-mini">
@@ -1094,14 +1063,12 @@
         <fieldset class="campo" id="c-motivo">
           <legend class="rot">Qual o motivo da estadia?</legend>
           <div class="pills">
-            <input type="radio" name="motivo" id="m1" value="Encontro de família"><label for="m1">Encontro de família</label>
-            <input type="radio" name="motivo" id="m2" value="Casamento"><label for="m2">Casamento</label>
-            <input type="radio" name="motivo" id="m3" value="Batismo / grupo da igreja"><label for="m3">Batismo / grupo da igreja</label>
-            <input type="radio" name="motivo" id="m4" value="Aniversário / festa"><label for="m4">Aniversário / festa</label>
+            <input type="radio" name="motivo" id="m1" value="Casamento"><label for="m1">Casamento</label>
+            <input type="radio" name="motivo" id="m2" value="Batismo e igreja"><label for="m2">Batismo e igreja</label>
+            <input type="radio" name="motivo" id="m3" value="Aniversário e festa"><label for="m3">Aniversário e festa</label>
+            <input type="radio" name="motivo" id="m4" value="Família e amigos"><label for="m4">Família e amigos</label>
             <input type="radio" name="motivo" id="m5" value="Empresa"><label for="m5">Empresa</label>
-            <input type="radio" name="motivo" id="m6" value="Amigos"><label for="m6">Amigos</label>
-            <input type="radio" name="motivo" id="m7" value="Descanso / casal"><label for="m7">Descanso / casal</label>
-            <input type="radio" name="motivo" id="m8" value="Outro"><label for="m8">Outro</label>
+            <input type="radio" name="motivo" id="m6" value="Outro"><label for="m6">Outro</label>
           </div>
           <p class="erro">Escolha uma opção.</p>
         </fieldset>
@@ -1121,6 +1088,8 @@
           <textarea id="obs" placeholder="Ex.: é aniversário da minha mãe, vamos levar som..."></textarea>
         </div>
 
+        <ol class="form-steps"><li><b>1</b>Você envia pelo WhatsApp</li><li><b>2</b>A gente responde com disponibilidade e valor, geralmente no mesmo dia</li><li><b>3</b>Combinamos os detalhes e a localização exata</li></ol>
+        <p class="form-price">Valor? Depende da data, do número de pessoas e de quantos dias. A gente manda certinho.</p>
         <a href="#" class="btn btn-wa enviar" id="enviar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar pelo WhatsApp</a>
         <p class="aviso" id="aviso" role="alert">Confira os campos em vermelho.</p>
         <p class="privacy">O site não guarda nada: as respostas só montam a mensagem, e quem envia é você.</p>
@@ -1128,15 +1097,45 @@
     </div>
   </section>
 
-  <section aria-labelledby="t-passos">
+  <section class="reviews" id="avaliacoes" aria-labelledby="t-aval">
     <div class="wrap">
-      <h2 id="t-passos">Como <em>funciona</em></h2>
-      <div class="steps-grid">
-        <div class="step" data-reveal><h3>Consulte a data</h3><p>Preencha o formulário ou chame no WhatsApp.</p></div>
-        <div class="step" data-reveal><h3>Receba o valor</h3><p>A gente responde com disponibilidade e valor, geralmente no mesmo dia.</p></div>
-        <div class="step" data-reveal><h3>Confirme</h3><p>Combinamos os detalhes da reserva e a localização exata.</p></div>
-        <div class="step" data-reveal><h3>Aproveite</h3><p>É só chegar, abrir a porteira e descansar.</p></div>
+      <div class="reviews-head">
+        <div>
+          <h2 id="t-aval">Quem veio, <em>quer voltar</em></h2>
+          <p>Avaliações reais de hóspedes no Google.</p>
+        </div>
+        <a class="score" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%ADtio+Recanto+Almeida+Azurita+Mateus+Leme" target="_blank" rel="noopener"><b>5,0</b><span class="stars" aria-hidden="true">★★★★★</span><span>15 avaliações no Google</span></a>
       </div>
+      <div class="rev-grid">
+        <figure class="rev glow" data-reveal><span class="stars" aria-label="5 estrelas">★★★★★</span><blockquote>“O Recanto Almeida é um lugar maravilhoso! Sítio muito limpo, organizado e aconchegante. Perfeito para descansar com a família no final de semana. O proprietário é muito atencioso e prestativo. Recomendo de olhos fechados e com certeza voltaremos!”</blockquote><figcaption><b>Marcelo B.</b>Local Guide no Google</figcaption></figure>
+        <figure class="rev glow" data-reveal><span class="stars" aria-label="5 estrelas">★★★★★</span><blockquote>“Lugar simplesmente incrível! Tudo muito aconchegante, bonito e acolhedor. O pôr do sol é perfeito e deixa o lugar ainda mais especial. Os donos são extremamente receptivos, atenciosos e simpáticos.”</blockquote><figcaption><b>Rafaela D.</b>Avaliação no Google</figcaption></figure>
+        <figure class="rev glow" data-reveal><span class="stars" aria-label="5 estrelas">★★★★★</span><blockquote>“Adorei o sítio, espaçoso, atende a grandes e pequenos eventos. Tem piscina quentinha, quartos com TV, área gourmet, área verde pras crianças e o melhor é o aconchego.”</blockquote><figcaption><b>Andrea C.</b>Local Guide no Google</figcaption></figure>
+      </div>
+      <ul class="rev-quotes" aria-label="Trechos de outras avaliações">
+        <li data-reveal>“Recomendo muito passar um final de semana vendo o pôr do sol no deck.”</li>
+        <li data-reveal>“Espaço lindo, organizado, muito bem equipado, limpíssimo. Minha família amou.”</li>
+        <li data-reveal>“Uma experiência maravilhosa e, com certeza, um lugar que pretendo voltar.”</li>
+      </ul>
+      <a class="rev-more" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%ADtio+Recanto+Almeida+Azurita+Mateus+Leme" target="_blank" rel="noopener">Ler todas as avaliações no Google →</a>
+    </div>
+  </section>
+
+  <section id="chegar" aria-labelledby="t-chegar" style="padding-top:0">
+    <div class="wrap route-grid">
+      <div>
+        <h2 id="t-chegar">50 minutos e <em>você chegou</em></h2>
+        <p>Asfalto em quase todo o caminho, pela MG-050. É perto: dá pra ir e voltar sem cansar.</p>
+        <ol class="timeline">
+          <li><h3>Saída de BH</h3><p>Anel Rodoviário, sentido oeste.</p></li>
+          <li><h3>MG-050</h3><p>Rodovia principal, sentido Itaúna.</p></li>
+          <li><h3>Azurita</h3><p>Rua Otávio J. Resende, distrito de Mateus Leme.</p></li>
+        </ol>
+        <div class="route-btns">
+          <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=-20.0013473,-44.4902286" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Rota no Google Maps</a>
+          <a class="btn btn-line" href="https://waze.com/ul?ll=-20.0013473,-44.4902286&amp;navigate=yes" target="_blank" rel="noopener">Abrir no Waze</a>
+        </div>
+      </div>
+      <figure class="sunset" data-reveal><video class="loopv" src="midia/cafezinho.mp4" poster="midia/cafezinho.jpg" muted loop playsinline preload="none" aria-label="Vídeo: pôr do sol visto do sítio, com a frase um cafezinho, essa vista e nenhuma pressa"></video><figcaption><b>O fim de tarde é o programa</b>Dá pra passar o dia explorando a serra e voltar pra ver o sol se pôr daqui.</figcaption></figure>
     </div>
   </section>
 
@@ -1164,15 +1163,15 @@
         <h2 id="t-contato">Seu próximo fim de semana <em>pode ser aqui</em></h2>
         <p class="contact-lead">Fale com a gente e consulte datas, valores e condições.</p>
         <div class="info">
-          <a class="info-item wa-link" data-msg="Olá! Vim pelo site e quero consultar uma data no Recanto Almeida."><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><span><small>WhatsApp</small>(31) 99312-6532</span></a>
-          <a class="info-item wa-link" data-phone="5531995875169" data-msg="Olá! Vim pelo site e quero consultar uma data no Recanto Almeida."><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><span><small>WhatsApp</small>(31) 99587-5169</span></a>
+          <a class="info-item wa-link" data-msg="Olá! Vim pelo site e quero consultar uma data no Recanto Almeida."><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><span><small>WhatsApp de reservas (principal)</small>(31) 99312-6532</span></a>
+          <a class="info-item wa-link" data-phone="5531995875169" data-msg="Olá! Vim pelo site e quero consultar uma data no Recanto Almeida."><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></span><span><small>WhatsApp, também atende</small>(31) 99587-5169</span></a>
           <a class="info-item" href="https://www.instagram.com/recanto.almeida.mg/" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><small>Instagram</small>@recanto.almeida.mg</span></a>
           <div class="info-item"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><small>Onde fica</small>R. Otávio J. Resende, Azurita<br>Mateus Leme · MG, 35670-000</span></div>
         </div>
         <a class="btn btn-wa wa-link" data-msg="Olá! Vim pelo site e quero consultar uma data no Recanto Almeida.">Chamar no WhatsApp</a>
       </div>
       <div class="map">
-        <img src="img/por-do-sol.webp" alt="" loading="lazy">
+        <img src="img/mirante.webp" alt="" loading="lazy">
         <button class="btn map-open" type="button" data-src="https://maps.google.com/maps?q=-20.0013473,-44.4902286&z=13&output=embed">Ver no mapa</button>
       </div>
     </div>
@@ -1196,7 +1195,7 @@
 <a class="sticky-cta wa-link" href="#" data-msg="Olá! Vim pelo site e quero consultar uma data no Recanto Almeida."><span>Consulte sua data</span><b>WhatsApp</b></a>
 
 <dialog class="photo-modal" aria-label="Foto ampliada">
-  <img class="pm-img" src="" alt="">
+  <img class="pm-img" alt="">
   <div class="pm-body">
     <h3></h3>
     <p class="pm-desc"></p>
@@ -1228,6 +1227,9 @@
   // títulos nascem por trás de uma máscara
   const hIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); hIO.unobserve(e.target); } }), {threshold:.3});
   document.querySelectorAll('main section:not(.hero) h2').forEach(h => { h.innerHTML = `<span class="mask-h">${h.innerHTML}</span>`; hIO.observe(h); });
+  const revealSec = id => { const sec = id && document.getElementById(id); if (!sec) return; const box = sec.closest('section') || sec; box.querySelectorAll('[data-reveal]').forEach(el => { el.style.transitionDelay = '0ms'; el.classList.add('in'); }); box.querySelectorAll('h2').forEach(h => h.classList.add('lit')); };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) revealSec(a.getAttribute('href').slice(1)); });
+  if (location.hash) revealSec(location.hash.slice(1));
 
   // cabeçalho, menu e barra do celular
   const header = document.querySelector('header');
@@ -1279,8 +1281,7 @@
   const track = document.createElement('div'); track.className = 'track';
   const originals = [...rail.children]; originals.forEach(f => track.appendChild(f)); rail.appendChild(track);
   originals.forEach(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden','true'); c.tabIndex = -1; c.querySelector('img').alt = ''; track.appendChild(c); });
-  track.querySelectorAll('img').forEach(i => i.loading = 'eager');
-  let setW = 0, pos = 0, last = 0, userUntil = 0, visible = true, drag = null, setLeft = 0, noClickUntil = 0;
+  let setW = 0, pos = 0, last = 0, userUntil = 0, visible = true, drag = null, setLeft = 0, noClickUntil = 0, paused = reduce, hover = false;
   const measure = () => { setW = track.children[originals.length].offsetLeft - track.children[0].offsetLeft; };
   const wrap = () => { if (setW) { while (pos >= setW) pos -= setW; while (pos < 0) pos += setW; } };
   const userScroll = ms => { userUntil = performance.now() + ms; };
@@ -1289,7 +1290,7 @@
   const frameFn = t => {
     const dt = last ? Math.min((t - last) / 1000, .05) : 0; last = t;
     if (!drag && Math.abs(rail.scrollLeft - setLeft) > 2) { pos = rail.scrollLeft; wrap(); if (pos !== rail.scrollLeft) rail.scrollLeft = pos; setLeft = rail.scrollLeft; userScroll(400); }
-    if (visible && !document.hidden && !drag && performance.now() > userUntil) { pos += speed() * dt; wrap(); rail.scrollLeft = pos; setLeft = rail.scrollLeft; }
+    if (visible && !paused && !hover && !document.hidden && !drag && performance.now() > userUntil) { pos += speed() * dt; wrap(); rail.scrollLeft = pos; setLeft = rail.scrollLeft; }
     requestAnimationFrame(frameFn);
   };
   requestAnimationFrame(frameFn);
@@ -1311,6 +1312,11 @@
   rail.addEventListener('pointerup', endDrag); rail.addEventListener('pointercancel', endDrag);
   rail.addEventListener('pointerleave', () => { if (drag && !drag.moved && !drag.modal) drag = null; });
   new IntersectionObserver(([e]) => visible = e.isIntersecting, {threshold:.1}).observe(rail);
+  rail.addEventListener('mouseenter', () => hover = true); rail.addEventListener('mouseleave', () => hover = false);
+  rail.addEventListener('focusin', () => hover = true); rail.addEventListener('focusout', () => hover = false);
+  const rp = document.getElementById('rail-pause');
+  const setPause = v => { paused = v; rp.setAttribute('aria-pressed', v); rp.textContent = v ? 'Passar as fotos' : 'Pausar as fotos'; };
+  rp.addEventListener('click', () => setPause(!paused)); setPause(paused);
 
   // vídeo do passeio: toca com som ao tocar no botão
   document.querySelectorAll('.vcard').forEach(card => {
@@ -1319,7 +1325,7 @@
     v.addEventListener('ended', () => card.classList.remove('playing'));
   });
   // vídeo do pôr do sol: só roda quando está na tela
-  document.querySelectorAll('.loopv').forEach(v => new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); }, {threshold:.25}).observe(v));
+  if (!reduce) document.querySelectorAll('.loopv').forEach(v => new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(()=>{}) : v.pause(); }, {threshold:.25}).observe(v));
 
   // foto grande
   const modal = document.querySelector('.photo-modal');
@@ -1363,7 +1369,8 @@
     const obs = $('obs').value.trim(); if (obs) l.push('*Obs:* ' + obs);
     return l.join('\n');
   };
-  const marcar = (id, ok) => { $(id).classList.toggle('invalido', !ok); return ok; };
+  document.querySelectorAll('#form .campo .erro').forEach((er, i) => { if (!er.id) er.id = 'erro-' + er.closest('.campo').id.replace(/^c-/, ''); er.closest('.campo').querySelectorAll('input:not([type=checkbox]),textarea').forEach(inp => inp.setAttribute('aria-describedby', er.id)); });
+  const marcar = (id, ok) => { const c = $(id); c.classList.toggle('invalido', !ok); c.querySelectorAll('input:not([type=checkbox]),textarea').forEach(inp => ok ? inp.removeAttribute('aria-invalid') : inp.setAttribute('aria-invalid', 'true')); return ok; };
   let tentou = false;
   const validar = () => {
     let ok = marcar('c-nome', $('nome').value.trim().length > 1);
@@ -1398,60 +1405,63 @@
   atualizar();
 
   // ---- um dia no Recanto ----
-  const diaR = $('dia-r'), diaBs = [...document.querySelectorAll('.dia-b')];
+  const diaBs = [...document.querySelectorAll('.dia-b')];
   const diaSet = i => {
     document.querySelectorAll('.dia-pics img').forEach(im => im.classList.toggle('on', +im.dataset.i === i));
     document.querySelectorAll('.dia-t').forEach(t => { const on = +t.dataset.i === i; t.hidden = !on; t.classList.toggle('on', on); });
     diaBs.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
-    diaR.value = i; diaR.style.setProperty('--p', (i / (diaBs.length - 1) * 100) + '%');
-    diaR.setAttribute('aria-valuetext', diaBs[i].textContent.replace(/^(\d+h)/, '$1, '));
   };
-  diaR.addEventListener('input', () => diaSet(+diaR.value));
   diaBs.forEach(b => b.addEventListener('click', () => diaSet(+b.dataset.i)));
   diaSet(0);
 
   // ---- monte sua estadia ----
   const ROT = {
-    'Encontro de família': ['Chegada, quartos arrumados e lanche na varanda', 'Piscina de manhã, churrasco no almoço, pôr do sol no mirante', 'Café no mirante e almoço de despedida'],
-    'Casamento': ['Chegada e montagem da decoração', 'Cerimônia no fim da tarde, com a serra ao fundo, e festa na área coberta', 'Almoço com a família e piscina'],
-    'Batismo / grupo da igreja': ['Chegada, louvor no gramado e janta', 'Culto pela manhã, batismo e almoço de comunhão', 'Oração no mirante e despedida'],
-    'Aniversário / festa': ['Chegada e preparação da festa', 'Festa com churrasco, sinuca e parabéns', 'Piscina e almoço com quem ficou'],
-    'Empresa': ['Chegada e reunião na área coberta', 'Dinâmicas no gramado, churrasco e piscina', 'Pôr do sol no mirante e retorno'],
-    'Amigos': ['Chegada, cerveja gelada e sinuca', 'Piscina, churrasco e campo', 'Café no mirante e volta pra BH'],
-    'Descanso / casal': ['Chegada sem pressa e rede na varanda', 'Piscina aquecida, leitura e pôr do sol', 'Café no mirante e volta devagar'],
+    'Casamento': {1: ['Chegada cedo, decoração e cerimônia no fim da tarde, com a serra ao fundo (combine com a gente)', 'Café no mirante e almoço com a família'],
+                  2: ['Chegada e montagem da decoração', 'Cerimônia no fim da tarde e festa na área coberta (combine com a gente)', 'Almoço com a família e piscina']},
+    'Batismo e igreja': {1: ['Chegada, louvor no gramado e janta', 'Culto pela manhã, batismo na piscina (combine com a gente) e almoço de comunhão'],
+                  2: ['Chegada, louvor no gramado e janta', 'Culto pela manhã, batismo na piscina (combine com a gente) e almoço de comunhão', 'Oração no mirante e despedida']},
+    'Aniversário e festa': {1: ['Chegada, preparação e festa com churrasco e parabéns', 'Piscina e almoço com quem ficou'],
+                  2: ['Chegada e preparação da festa', 'Festa com churrasco, sinuca e parabéns', 'Piscina e almoço com quem ficou']},
+    'Família e amigos': {1: ['Chegada, piscina e churrasco; à noite, sinuca e conversa', 'Café no mirante e almoço de despedida'],
+                  2: ['Chegada, quartos arrumados e lanche na varanda', 'Piscina de manhã, churrasco no almoço, pôr do sol no mirante', 'Café no mirante e almoço de despedida']},
+    'Empresa': {1: ['Chegada, reunião na área coberta e churrasco', 'Dinâmicas no gramado, piscina e retorno'],
+                  2: ['Chegada e reunião na área coberta', 'Dinâmicas no gramado, churrasco e piscina', 'Pôr do sol no mirante e retorno']},
   };
-  const TIT = {'Encontro de família':'O fim de semana da família','Casamento':'Seu mini casamento na serra','Batismo / grupo da igreja':'O encontro da igreja','Aniversário / festa':'A festa que vira fim de semana','Empresa':'A equipe fora do escritório','Amigos':'A turma reunida','Descanso / casal':'Dias de descanso a dois'};
+  const TIT = {'Casamento':'Seu mini casamento na serra','Batismo e igreja':'O encontro da igreja','Aniversário e festa':'A festa que vira fim de semana','Família e amigos':'Todo mundo junto no Recanto','Empresa':'A equipe fora do escritório'};
+  const pmini = document.querySelector('.plan-mini');
+  new IntersectionObserver(([en]) => pmini.classList.toggle('off', en.isIntersecting), {rootMargin:'-80px 0px 0px 0px'}).observe($('po'));
   const plan = $('plan');
   const plVal = () => ({ oc: plan.querySelector('[name=pl-oc]:checked').value, pes: +$('pl-pes').value, noites: +plan.querySelector('[name=pl-noites]:checked').value, pisc: $('pl-pisc').checked, kids: $('pl-kids').checked, chur: $('pl-chur').checked });
   function plDraw() {
-    const v = plVal(), r = ROT[v.oc], dias = v.noites + 1;
+    const v = plVal(), r = ROT[v.oc];
     $('pl-pes-o').textContent = v.pes; $('pl-pes').style.setProperty('--p', ((v.pes - 2) / 28 * 100) + '%');
     $('po-title').textContent = TIT[v.oc];
     $('po-meta').textContent = `${v.pes} pessoas · ${v.noites === 3 ? '3 noites ou mais' : v.noites + (v.noites > 1 ? ' noites' : ' noite')} · sítio só pra vocês`;
-    const nomes = ['Chegada', 'Dia 2', 'Dia 3', 'Dia 4'];
-    const passos = dias === 2 ? [r[0] + '. À noite, sinuca e conversa', r[1].split(',')[0] + '. ' + r[2]] : dias === 3 ? r : [r[0], r[1], 'Dia livre: piscina, campo e rede', r[2]];
-    $('po-days').innerHTML = passos.map((t, i) => `<li><b>${i === passos.length - 1 && i > 0 ? 'Volta' : nomes[i]}</b>${t}</li>`).join('');
+    const passos = v.noites === 1 ? r[1] : v.noites === 2 ? r[2] : [r[2][0], r[2][1], 'Dia livre: piscina, campo e rede', r[2][2]];
+    $('po-days').innerHTML = passos.map((t, i) => `<li><b>${i + 1}º dia</b>${t}</li>`).join('');
+    $('pm-t').textContent = TIT[v.oc]; $('pm-m').textContent = `${v.pes} pessoas · ${v.noites === 3 ? '3+ noites' : v.noites + (v.noites > 1 ? ' noites' : ' noite')}`;
     const tips = [];
     if (v.pisc) tips.push('Piscina aquecida: peça com 48h de antecedência.');
     if (v.kids) tips.push('Com criança: o campo e a piscina ficam do lado da casa.');
     if (v.pes >= 20) tips.push(`${v.pes} pessoas: as mesas longas da área coberta reúnem todo mundo.`);
-    if (v.oc === 'Casamento' || v.oc === 'Aniversário / festa' || v.oc === 'Empresa') tips.push('Buffet, decoração e som: combine com a gente antes.');
-    if (v.oc === 'Batismo / grupo da igreja') tips.push('Batismo na piscina: combine com a gente antes.');
+    if (v.oc === 'Casamento' || v.oc === 'Aniversário e festa' || v.oc === 'Empresa') tips.push('Buffet, decoração e som: combine com a gente antes.');
+    if (v.oc === 'Batismo e igreja') tips.push('Batismo na piscina: combine com a gente antes.');
     $('po-tips').innerHTML = tips.map(t => `<p>${t}</p>`).join('');
     const lista = ['Roupa de cama e banho (confirme com a gente se precisa)', 'Protetor solar e repelente', 'Agasalho pra noite na serra', 'Roupa de banho e chinelo', 'Bebidas e comida do grupo'];
     if (v.chur) lista.push('Carne, carvão e sal grosso (confirme se tem carvão)');
     if (v.kids) lista.push('Boias e brinquedos das crianças');
-    if (v.oc === 'Casamento' || v.oc === 'Aniversário / festa') lista.push('Decoração, bolo e lembrancinhas');
-    if (v.oc === 'Batismo / grupo da igreja') lista.push('Bíblias, violão e roupas brancas pro batismo');
+    if (v.oc === 'Casamento' || v.oc === 'Aniversário e festa') lista.push('Decoração, bolo e lembrancinhas');
+    if (v.oc === 'Batismo e igreja') lista.push('Bíblias, violão e roupas brancas pro batismo');
     if (v.oc === 'Empresa') lista.push('Notebook, extensão e material da reunião');
     $('po-list').innerHTML = lista.map((t, i) => `<li><label><input type="checkbox"> ${t}</label></li>`).join('');
     $('po-count').textContent = `(${lista.length} itens)`;
-    const msg = ['Olá! Montei meu plano no site do Recanto Almeida:', '', `*Ocasião:* ${v.oc}`, `*Pessoas:* ${v.pes}`, `*Noites:* ${v.noites === 3 ? '3 ou mais' : v.noites}`, `*Piscina aquecida:* ${v.pisc ? 'sim' : 'não'}`, `*Crianças:* ${v.kids ? 'sim' : 'não'}`, '', 'Quais datas vocês têm livres e qual o valor?'].join('\n');
-    $('po-wa').href = waUrl(msg);
+
   }
   ['input','change'].forEach(ev => plan.addEventListener(ev, plDraw));
   $('po-dates').addEventListener('click', () => {
     const v = plVal(); marcaMotivo(v.oc); $('pessoas').value = v.pes; $('q-pes').value = v.pes;
+    const plano = `Plano montado no site: ${TIT[v.oc]}, ${v.noites === 3 ? '3 ou mais noites' : v.noites + (v.noites > 1 ? ' noites' : ' noite')}${v.chur ? ', com churrasco' : ''}.`;
+    if (!$('obs').value.trim() || $('obs').value.startsWith('Plano montado no site:')) $('obs').value = plano;
     const pr = [...document.querySelectorAll('input[name=piscina]')].find(x => x.value === (v.pisc ? 'sim' : 'não')); if (pr) pr.checked = true;
     const cr = $(v.kids ? 'cr-s' : 'cr-n'); if (cr) cr.checked = true;
     atualizar(); qSync();
@@ -1465,6 +1475,7 @@
     b.addEventListener('click', () => showEv(b));
     b.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; const n = evTabs[(i + d + evTabs.length) % evTabs.length]; showEv(n); n.focus(); n.scrollIntoView({block:'nearest', inline:'center'}); });
   });
+  document.querySelectorAll('.occasions a[data-tab]').forEach(a => a.addEventListener('click', () => { const t = $('tab-' + a.dataset.tab); if (t) showEv(t); }));
   const marcaMotivo = v => { const r = [...document.querySelectorAll('input[name=motivo]')].find(x => x.value === v); if (r) { r.checked = true; r.dispatchEvent(new Event('change', {bubbles:true})); } const o = $('q-oc'); if (o) { o.value = v; } };
   document.querySelectorAll('.ev-go').forEach(a => a.addEventListener('click', () => { marcaMotivo(a.dataset.motivo); qSync && qSync(); }));
   document.addEventListener('change', e => { if (e.target.name === 'motivo') { $('q-oc').value = e.target.value; qGo.href = waUrl(qMsg()); } });
@@ -1495,16 +1506,24 @@
     if (qIn.value) $('entrada').value = qIn.value; if (qOut.value) $('saida').value = qOut.value; if (qPes.value) $('pessoas').value = qPes.value;
     if ($('q-oc').value) { const r = [...document.querySelectorAll('input[name=motivo]')].find(x => x.value === $('q-oc').value); if (r && !r.checked) r.checked = true; }
     atualizar(); drawCal();
-    if (qErr.textContent) qErr.textContent = qCheck();
+    if (qErr.textContent) { qErr.textContent = qCheck(); qMark(qErr.textContent); }
   };
   ['input','change'].forEach(ev => $('quick').addEventListener(ev, qSync));
   $('quick').addEventListener('submit', e => e.preventDefault());
-  qGo.addEventListener('click', e => { const m = qCheck(); qErr.textContent = m; if (m) e.preventDefault(); });
+  const qMark = m => {
+    const bad = { 'q-in': /entrada|Réveillon/.test(m), 'q-out': /saída|Réveillon/.test(m) && !/^Escolha a entrada/.test(m) || /^Escolha a entrada/.test(m), 'q-pes': /pessoas/.test(m) };
+    if (/^Escolha a entrada/.test(m)) { bad['q-in'] = !qIn.value; bad['q-out'] = !qOut.value; }
+    Object.entries(bad).forEach(([id, b]) => b ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'));
+    const first = Object.keys(bad).find(id => bad[id]); return first;
+  };
+  ['q-in','q-out','q-pes'].forEach(id => $(id).setAttribute('aria-describedby', 'q-err'));
+  qGo.addEventListener('click', e => { const m = qCheck(); qErr.textContent = m; const f = qMark(m); if (m) { e.preventDefault(); if (f) $(f).focus(); } });
 
   // ---- calendário: datas reservadas riscadas; toque na entrada e na saída ----
   const calMsg = document.querySelector('.cal-msg'), cal = $('cal'), calGrid = cal.querySelector('.cal-grid'), calTitle = cal.querySelector('.cal-title');
   const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const diasL = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
   let view = new Date(); view.setDate(1);
   const minView = new Date(view);
   let lastE = '';
@@ -1515,15 +1534,28 @@
     const e = $('entrada').value, o = $('saida').value;
     calTitle.textContent = `${meses[m][0].toUpperCase()+meses[m].slice(1)} de ${y}`;
     cal.querySelector('[data-d="-1"]').disabled = view <= minView;
-    let h = ['D','S','T','Q','Q','S','S'].map(d => `<span class="cal-wd" aria-hidden="true">${d}</span>`).join('');
+    calGrid.setAttribute('aria-label', `Dias de ${meses[m]} de ${y}`);
+    let h = ['D','S','T','Q','Q','S','S'].map((d, i) => `<span class="cal-wd${i === 0 || i >= 5 ? ' we' : ''}" aria-hidden="true">${d}</span>`).join('');
     for (let i = 0; i < first; i++) h += '<span></span>';
     for (let d = 1; d <= n; d++) {
       const k = iso(new Date(y, m, d)), past = k < hojeISO, res = bloqueada(k, k);
-      const cls = [res ? 'res' : '', k === e || k === o ? 'sel' : '', e && o && k > e && k < o ? 'mid' : '', k === hojeISO ? 'today' : ''].join(' ');
-      h += `<button type="button" class="cal-d ${cls}" data-k="${k}" ${past || res ? 'disabled' : ''} aria-label="${d} de ${meses[m]}${res ? ', já reservado' : ''}" aria-pressed="${k === e || k === o}">${d}</button>`;
+      const wd = new Date(y, m, d).getDay();
+      const cls = [res ? 'res' : '', k === e || k === o ? 'sel' : '', e && o && k > e && k < o ? 'mid' : '', k === hojeISO ? 'today' : '', wd === 0 || wd >= 5 ? 'we' : ''].join(' ');
+      h += `<button type="button" class="cal-d ${cls}" data-k="${k}" ${past || res ? 'disabled' : ''} aria-label="${diasL[wd]}, ${d} de ${meses[m]} de ${y}${res ? ', já reservado' : ''}" aria-pressed="${k === e || k === o}">${d}</button>`;
     }
     calGrid.innerHTML = h;
+    if (e && o) { const n = Math.round((new Date(o) - new Date(e)) / 864e5); $('cal-sum').textContent = `${fmt(e).replace(/\/\d{4}/, '')} → ${fmt(o).replace(/\/\d{4}/, '')} · ${n} ${n > 1 ? 'noites' : 'noite'}`; }
+    else $('cal-sum').textContent = e ? `Entrada ${fmt(e).replace(/\/\d{4}/, '')}. Agora toque na saída.` : '';
   }
+  $('cal-fds').addEventListener('click', () => {
+    const d = new Date(); d.setHours(12); let add = (5 - d.getDay() + 7) % 7; if (add === 0 && iso(d) <= hojeISO && d.getDay() !== 5) add = 7;
+    const f = new Date(d); f.setDate(d.getDate() + add); let tries = 0;
+    while (bloqueada(iso(f), iso(new Date(f.getFullYear(), f.getMonth(), f.getDate() + 2))) && tries++ < 10) f.setDate(f.getDate() + 7);
+    const sd = new Date(f.getFullYear(), f.getMonth(), f.getDate() + 2);
+    $('entrada').value = iso(f); $('saida').value = iso(sd); calMsg.textContent = '';
+    qIn.value = $('entrada').value; qOut.value = $('saida').value; qGo.href = waUrl(qMsg());
+    $('entrada').dispatchEvent(new Event('change', {bubbles:true})); atualizar(); drawCal();
+  });
   cal.querySelectorAll('.cal-nav').forEach(b => b.addEventListener('click', () => { view.setMonth(view.getMonth() + +b.dataset.d); drawCal(); }));
   calGrid.addEventListener('click', ev => {
     const b = ev.target.closest('.cal-d'); if (!b || b.disabled) return;
