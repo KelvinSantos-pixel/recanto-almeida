@@ -17,6 +17,7 @@ Feito com a receita `site-clinica-premium` (site da Val) adaptada para hospedage
   - "Mandar pro grupo" (10/12/2026, ideia adaptada do site da JFA): botão no planejador que abre o WhatsApp sem número fixo, com o roteiro e o link do site, pra pessoa mandar ao grupo da família ou da igreja.
   - Calendário: datas de `BLOQUEIOS` riscadas, fins de semana em amarelo-claro, resumo "sex → dom · 2 noites", botão "Próximo fim de semana", legenda.
   - Acessibilidade: erros ligados aos campos (`aria-invalid`), botão "Pausar as fotos", movimento reduzido para tudo, link com #âncora abre na seção. Laranja escurecido para `#ad4707` (contraste).
+  - Celular (≤600px, 10/12/2026): ocasiões do topo numa linha que desliza, frase das ocasiões some (os botões já dizem), "O que tem no sítio" e avaliações viram cartões que deslizam pro lado com "Arraste", e o depoimento repetido da consulta some. Página caiu de ~16.500 para ~14.800 px.
   - Fica pro dono confirmar: eventos, batismo na piscina, roupa de cama, carvão, 25 ou 30 pessoas.
 - `img/` — fotos recortadas dos posts do Instagram e do site antigo (sem o texto por cima). `og.jpg` = imagem de compartilhamento.
 - `midia/` — vídeos do Instagram: `passeio.mp4` (43 s, com som ao tocar) e `cafezinho.mp4` (pôr do sol em loop, sem som). Ficaram de fora: o vídeo da estrada (câmera de segurança) e os 2 reels de dezembro que dizem "até 25 pessoas" (a bio e o site dizem 30; confirmar).

@@ -727,6 +727,21 @@
     .plan-mini i{margin-left:auto;font-style:normal;color:var(--gold);font-size:1.1rem}
   }
 
+  /* celular (10/12/2026): menos rolagem, blocos em carrossel */
+  .swipe-hint{display:none}
+  @media (max-width:600px){
+    .lead-oc{display:none}
+    .occasions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-5vw;padding:0 5vw .2rem;-webkit-mask-image:linear-gradient(to right,transparent,#000 5vw,#000 calc(100% - 5vw),transparent);mask-image:linear-gradient(to right,transparent,#000 5vw,#000 calc(100% - 5vw),transparent)}
+    .occasions::-webkit-scrollbar,.amen-grid::-webkit-scrollbar,.rev-grid::-webkit-scrollbar{display:none}
+    .occasions a{flex-shrink:0;white-space:nowrap}
+    .amen-grid,.rev-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:.8rem;margin-inline:-5vw;padding:0 5vw .4rem;scroll-padding-inline:5vw;overscroll-behavior-x:contain}
+    .amen{flex:0 0 82%;scroll-snap-align:start}
+    .rev-grid .rev{flex:0 0 86%;scroll-snap-align:start;padding:1.4rem}
+    .amen-lead,.reviews-head p{margin-bottom:1.2rem}
+    .swipe-hint{display:flex;align-items:center;gap:.4rem;font-size:.82rem;color:var(--muted);margin:-.4rem 0 .9rem}
+    .booking .trust-mini{display:none}
+  }
+
   /* rota */
   .route-btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
   .sunset{aspect-ratio:4/5}
@@ -793,7 +808,7 @@
       <div class="hero-copy">
         <p class="place"><b>50 min de BH</b> Azurita · Mateus Leme, MG</p>
         <h1><span class="ln"><span>Pra reunir</span></span><span class="ln"><span>quem você ama,</span></span><span class="ln"><span><em>com vista pra serra.</em></span></span></h1>
-        <p class="lead">Pra festa, aniversário, encontro da igreja, casamento ou fim de semana em família. Piscina aquecida com vista pras montanhas, churrasqueira, cozinha completa e espaço para até 30 pessoas, a 50 minutos de BH.</p>
+        <p class="lead"><span class="lead-oc">Pra festa, aniversário, encontro da igreja, casamento ou fim de semana em família. </span>Piscina aquecida com vista pras montanhas, churrasqueira, cozinha completa e espaço para até 30 pessoas, a 50 minutos de BH.</p>
         <p class="occasions" aria-label="Ocasiões"><a href="#eventos" data-tab="casamento">Casamento</a><a href="#eventos" data-tab="batismo">Batismo e igreja</a><a href="#eventos" data-tab="festa">Aniversário e festa</a><a href="#eventos" data-tab="familia">Família e amigos</a><a href="#eventos" data-tab="empresa">Empresa</a></p>
         <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%ADtio+Recanto+Almeida+Azurita+Mateus+Leme" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>15 avaliações no Google</span></a>
       </div>
@@ -880,6 +895,7 @@
     <div class="wrap">
       <h2 id="t-tem">O que tem <em>no sítio</em></h2>
       <p class="amen-lead">Pra você planejar a estadia sem surpresa.</p>
+      <p class="swipe-hint" aria-hidden="true">Arraste para o lado <span>→</span></p>
       <div class="amen-grid">
         <div class="amen" data-reveal>
           <h3>Lazer</h3>
@@ -1107,6 +1123,7 @@
         </div>
         <a class="score" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%ADtio+Recanto+Almeida+Azurita+Mateus+Leme" target="_blank" rel="noopener"><b>5,0</b><span class="stars" aria-hidden="true">★★★★★</span><span>15 avaliações no Google</span></a>
       </div>
+      <p class="swipe-hint" aria-hidden="true">Arraste para ler mais <span>→</span></p>
       <div class="rev-grid">
         <figure class="rev glow" data-reveal><span class="stars" aria-label="5 estrelas">★★★★★</span><blockquote>“O Recanto Almeida é um lugar maravilhoso! Sítio muito limpo, organizado e aconchegante. Perfeito para descansar com a família no final de semana. O proprietário é muito atencioso e prestativo. Recomendo de olhos fechados e com certeza voltaremos!”</blockquote><figcaption><b>Marcelo B.</b>Local Guide no Google</figcaption></figure>
         <figure class="rev glow" data-reveal><span class="stars" aria-label="5 estrelas">★★★★★</span><blockquote>“Lugar simplesmente incrível! Tudo muito aconchegante, bonito e acolhedor. O pôr do sol é perfeito e deixa o lugar ainda mais especial. Os donos são extremamente receptivos, atenciosos e simpáticos.”</blockquote><figcaption><b>Rafaela D.</b>Avaliação no Google</figcaption></figure>
