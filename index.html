@@ -620,6 +620,77 @@
     .ev-cta .btn{flex:1 1 100%;justify-content:center}
   }
 
+  /* um dia no Recanto */
+  .dia{padding-bottom:0}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .dia-card{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(1.2rem,3vw,2.5rem);align-items:center;background:var(--ink);color:var(--cream);border-radius:32px;padding:clamp(.8rem,1.5vw,1.2rem)}
+  .dia-pics{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:#0d1a1a}
+  .dia-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .7s var(--ease),transform 1.6s var(--ease-out)}
+  .dia-pics img.on{opacity:1;transform:scale(1)}
+  .dia-side{padding:clamp(.5rem,2vw,1.6rem) clamp(.5rem,2vw,1.6rem) clamp(.5rem,2vw,1.6rem) 0;display:grid;gap:1.4rem}
+  .dia-texts{min-height:9.5rem}
+  .dia-t.on{animation:fadeRise .5s var(--ease) both}
+  .dia-h{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .dia-t h3{font-size:clamp(1.8rem,3vw,2.6rem);margin:.4rem 0 .6rem;color:#fff}
+  .dia-t p{color:rgba(251,246,232,.8);max-width:38ch}
+  .dia-range input,.plan-form input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold) var(--p,0%),rgba(251,246,232,.18) var(--p,0%));cursor:pointer;padding:0;border:0}
+  .dia-range input::-webkit-slider-thumb,.plan-form input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--white);border:4px solid var(--gold);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .dia-range input::-moz-range-thumb,.plan-form input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--white);border:4px solid var(--gold)}
+  .dia-bs{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+  .dia-b{font:inherit;font-size:.78rem;color:rgba(251,246,232,.7);background:rgba(251,246,232,.06);border:1px solid rgba(251,246,232,.12);border-radius:14px;padding:.55rem .2rem;cursor:pointer;line-height:1.2;transition:background var(--t-quick) var(--ease)}
+  .dia-b b{display:block;font-family:var(--display);font-size:1.05rem;font-weight:500;color:#fff}
+  .dia-b[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:transparent}
+  .dia-b[aria-pressed=true] b{color:var(--ink)}
+  @media (max-width:860px){.dia-card{grid-template-columns:minmax(0,1fr);border-radius:26px}.dia-side{padding:.4rem .6rem .8rem}.dia-texts{min-height:8.5rem}}
+  @media (max-width:420px){.dia-b{font-size:.68rem;padding:.5rem .1rem}.dia-b b{font-size:.95rem}}
+
+  /* monte sua estadia */
+  .plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2rem);align-items:start}
+  .plan-form{display:grid;gap:1.3rem;background:var(--white);border:1px solid var(--line);border-radius:28px;padding:clamp(1.2rem,2.5vw,1.8rem)}
+  .plan-form fieldset{border:0;padding:0;margin:0;min-width:0}
+  .plan-form legend{display:flex;align-items:center;gap:.6rem;font-weight:700;margin-bottom:.8rem;width:100%}
+  .plan-form legend output{margin-left:auto;font-family:var(--display);font-size:1.5rem;color:var(--barro)}
+  .pl-n{width:26px;height:26px;border-radius:50%;background:var(--barro-deep);color:#fff;display:grid;place-items:center;font-size:.8rem;flex-shrink:0}
+  .pl-h{display:block;font-size:.8rem;color:var(--muted);margin-top:.5rem}
+  .plan-form input[type=range]{background:linear-gradient(90deg,var(--barro-deep) var(--p,0%),var(--sand) var(--p,0%))}
+  .plan-form input[type=range]::-webkit-slider-thumb{border-color:var(--barro-deep)}
+  .pl-pills{display:flex;flex-wrap:wrap;gap:.45rem}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+  .seg input,.pl-pills input{position:absolute;opacity:0;pointer-events:none}
+  .seg label,.pl-pills label{display:block;text-align:center;padding:.6rem .9rem;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;font-size:.9rem;font-weight:500;background:var(--cream)}
+  .seg input:checked + label,.pl-pills input:checked + label{background:var(--barro-deep);color:#fff;border-color:transparent}
+  .seg input:focus-visible + label,.pl-pills input:focus-visible + label{outline:2px solid var(--barro);outline-offset:2px}
+  .tog{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:500}
+  .tog:last-child{border-bottom:0}
+  .tog input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:99px;background:var(--clay);position:relative;cursor:pointer;flex-shrink:0;order:2;transition:background var(--t-quick) var(--ease)}
+  .tog input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform var(--t-quick) var(--ease)}
+  .tog input:checked{background:var(--leaf)}
+  .tog input:checked::after{transform:translateX(20px)}
+  .tog input:focus-visible{outline:2px solid var(--barro);outline-offset:2px}
+  .plan-out{position:sticky;top:100px;background:var(--ink);color:var(--cream);border-radius:28px;padding:clamp(1.3rem,2.5vw,2rem);box-shadow:0 40px 70px -40px oklch(20% .05 170 / .6)}
+  @media (max-height:1000px){.plan-out{position:static}}
+  .po-kicker{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .plan-out h3{font-size:clamp(1.6rem,2.6vw,2.2rem);color:#fff;margin:.4rem 0 .3rem}
+  .po-meta{font-size:.9rem;color:rgba(251,246,232,.7);margin-bottom:1.2rem}
+  .po-days{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.5rem;counter-reset:d}
+  .po-days li{display:grid;grid-template-columns:6.2em 1fr;gap:.6rem;align-items:baseline;padding:.7rem .9rem;border-radius:14px;background:rgba(251,246,232,.07);font-size:.92rem;line-height:1.4}
+  .po-days b{font-family:var(--display);font-weight:500;color:var(--gold);font-size:1rem}
+  .po-tips p{font-size:.86rem;color:var(--cream);padding-left:1.4rem;position:relative;margin-bottom:.35rem}
+  .po-tips p::before{content:"★";position:absolute;left:0;color:var(--gold)}
+  .po-bring{margin:1rem 0 1.3rem;border-top:1px solid rgba(251,246,232,.14);padding-top:.4rem}
+  .po-bring summary{font-family:var(--display);font-size:1.2rem;color:#fff}
+  .po-bring summary::after{border-color:var(--gold)}
+  .po-bring summary span{font-family:var(--text);font-size:.8rem;color:rgba(251,246,232,.6);margin-right:auto;margin-left:.5rem}
+  .po-bring ul{list-style:none;padding:0;display:grid;gap:.45rem;margin-top:.4rem}
+  .po-bring label{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;cursor:pointer;color:rgba(251,246,232,.88)}
+  .po-bring input{width:18px;height:18px;margin-top:.15em;accent-color:var(--gold);flex-shrink:0}
+  .po-bring input:checked + *, .po-bring label:has(input:checked){text-decoration:line-through;opacity:.6}
+  .po-cta{display:flex;flex-wrap:wrap;gap:.6rem}
+  .plan-out .btn-line{color:var(--cream);background:transparent;border-color:rgba(251,246,232,.35)}
+  .plan-out .btn-line:hover{color:#fff;border-color:var(--gold)}
+  @media (max-width:860px){.plan-grid{grid-template-columns:minmax(0,1fr)}.plan-out{position:static}}
+  @media (max-width:560px){.po-cta .btn{flex:1 1 100%;justify-content:center}.po-days li{grid-template-columns:1fr;gap:.1rem}}
+
   /* rota */
   .route-btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
   .sunset{aspect-ratio:4/5}
@@ -671,6 +742,7 @@
       <a href="#fotos">O sítio</a>
       <a href="#espacos">Espaços</a>
       <a href="#eventos">Eventos</a>
+      <a href="#planejar">Planejar</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#chegar">Como chegar</a>
       <a href="#duvidas">Dúvidas</a>
@@ -747,6 +819,23 @@
         <p>Se encante com a tranquilidade, o verde e a vista da serra. A sinuca na área coberta, o deck de madeira, o mirante e a piscina: tudo do jeito que você vai encontrar.</p>
         <p>Gostou? Escolha sua data e traga quem você ama.</p>
         <a href="#consulta" class="btn btn-primary">Consultar minha data</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dia" aria-labelledby="t-dia">
+    <div class="wrap">
+      <div class="ev-head">
+        <h2 id="t-dia">Um dia no <em>Recanto</em></h2>
+        <p>Arraste a linha do tempo ou toque num horário e sinta como passa um dia aqui.</p>
+      </div>
+      <div class="dia-card">
+        <div class="dia-pics"><img src="img/mirante.webp" alt="Mirante de madeira com poltronas e vista da serra" loading="lazy" class="on" data-i="0"><img src="img/churrasqueira.webp" alt="Churrasqueira de tijolos com bancada e geladeira" loading="lazy" class="" data-i="1"><img src="img/piscina-2.webp" alt="Piscina com espreguiçadeiras e deck de madeira" loading="lazy" class="" data-i="2"><img src="img/por-do-sol.webp" alt="Pôr do sol alaranjado atrás da serra" loading="lazy" class="" data-i="3"><img src="img/sinuca.webp" alt="Mesa de sinuca na área coberta" loading="lazy" class="" data-i="4"></div>
+        <div class="dia-side">
+          <div class="dia-texts" aria-live="polite"><div class="dia-t on" data-i="0"><span class="dia-h">7h · Manhã</span><h3>Café no mirante</h3><p>A serra ainda acordando e o silêncio que BH não tem. Leve a garrafa de café e escolha uma poltrona.</p></div><div class="dia-t" data-i="1" hidden><span class="dia-h">12h · Almoço</span><h3>Churrasco na brasa</h3><p>Alguém assume a churrasqueira, o resto se espalha pelas mesas longas na área coberta.</p></div><div class="dia-t" data-i="2" hidden><span class="dia-h">15h · Tarde</span><h3>Piscina e campo</h3><p>Os adultos na piscina aquecida, a criançada no campo com gol e vôlei. Ninguém olha o relógio.</p></div><div class="dia-t" data-i="3" hidden><span class="dia-h">18h · Pôr do sol</span><h3>O céu pega fogo</h3><p>O programa mais esperado do dia: o sol descendo atrás da serra, visto daqui.</p></div><div class="dia-t" data-i="4" hidden><span class="dia-h">21h · Noite</span><h3>Sinuca e conversa</h3><p>Partida de sinuca, rede na varanda e aquela conversa que não acaba.</p></div></div>
+          <label class="dia-range"><span class="sr-only">Hora do dia</span><input type="range" id="dia-r" min="0" max="4" step="1" value="0" aria-valuetext="7h, Manhã"></label>
+          <div class="dia-bs" role="group" aria-label="Horários"><button type="button" class="dia-b" data-i="0" aria-pressed="true"><b>7h</b>Manhã</button><button type="button" class="dia-b" data-i="1" aria-pressed="false"><b>12h</b>Almoço</button><button type="button" class="dia-b" data-i="2" aria-pressed="false"><b>15h</b>Tarde</button><button type="button" class="dia-b" data-i="3" aria-pressed="false"><b>18h</b>Pôr do sol</button><button type="button" class="dia-b" data-i="4" aria-pressed="false"><b>21h</b>Noite</button></div>
+        </div>
       </div>
     </div>
   </section>
@@ -861,6 +950,41 @@
         </div>
       </div>
       <p class="ev-note">Buffet, decoração, som e fotógrafo ficam por sua conta ou a gente conversa pelo WhatsApp. Cada evento é combinado antes, com data, número de pessoas e horários.</p>
+    </div>
+  </section>
+
+  <section class="plan" id="planejar" aria-labelledby="t-plan">
+    <div class="wrap">
+      <div class="ev-head">
+        <h2 id="t-plan">Monte sua <em>estadia</em></h2>
+        <p>Responda 4 perguntas e receba um roteiro e a lista do que levar. Se gostar, manda pra gente com um toque.</p>
+      </div>
+      <div class="plan-grid">
+        <form class="plan-form" id="plan" novalidate>
+          <fieldset><legend><span class="pl-n">1</span>Qual a ocasião?</legend><div class="pills pl-pills"><input type="radio" name="pl-oc" id="pl0" value="Encontro de família" checked><label for="pl0">Encontro de família</label><input type="radio" name="pl-oc" id="pl1" value="Casamento"><label for="pl1">Casamento</label><input type="radio" name="pl-oc" id="pl2" value="Batismo / grupo da igreja"><label for="pl2">Batismo / grupo da igreja</label><input type="radio" name="pl-oc" id="pl3" value="Aniversário / festa"><label for="pl3">Aniversário / festa</label><input type="radio" name="pl-oc" id="pl4" value="Empresa"><label for="pl4">Empresa</label><input type="radio" name="pl-oc" id="pl5" value="Amigos"><label for="pl5">Amigos</label><input type="radio" name="pl-oc" id="pl6" value="Descanso / casal"><label for="pl6">Descanso / casal</label></div></fieldset>
+          <fieldset><legend><span class="pl-n">2</span>Quantas pessoas? <output id="pl-pes-o">15</output></legend>
+            <input type="range" id="pl-pes" min="2" max="30" value="15" aria-describedby="pl-pes-h"><small id="pl-pes-h" class="pl-h">De 2 a 30 pessoas</small></fieldset>
+          <fieldset><legend><span class="pl-n">3</span>Quantas noites?</legend>
+            <div class="seg" role="radiogroup"><input type="radio" name="pl-noites" id="pn1" value="1"><label for="pn1">1 noite</label><input type="radio" name="pl-noites" id="pn2" value="2" checked><label for="pn2">2 noites</label><input type="radio" name="pl-noites" id="pn3" value="3"><label for="pn3">3 ou mais</label></div></fieldset>
+          <fieldset><legend><span class="pl-n">4</span>O que não pode faltar?</legend>
+            <label class="tog"><input type="checkbox" id="pl-pisc" checked><span>Piscina aquecida</span></label>
+            <label class="tog"><input type="checkbox" id="pl-kids"><span>Vem criança</span></label>
+            <label class="tog"><input type="checkbox" id="pl-chur" checked><span>Churrasco</span></label>
+          </fieldset>
+        </form>
+        <article class="plan-out" aria-live="polite">
+          <p class="po-kicker">Seu plano no Recanto</p>
+          <h3 id="po-title"></h3>
+          <p class="po-meta" id="po-meta"></p>
+          <ol class="po-days" id="po-days"></ol>
+          <div class="po-tips" id="po-tips"></div>
+          <details class="po-bring"><summary>O que levar <span id="po-count"></span></summary><ul id="po-list"></ul></details>
+          <div class="po-cta">
+            <a class="btn btn-wa" id="po-wa" href="#" target="_blank" rel="noopener">Enviar meu plano no WhatsApp</a>
+            <a class="btn btn-line" id="po-dates" href="#consulta">Escolher as datas</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1272,6 +1396,67 @@
     }
   });
   atualizar();
+
+  // ---- um dia no Recanto ----
+  const diaR = $('dia-r'), diaBs = [...document.querySelectorAll('.dia-b')];
+  const diaSet = i => {
+    document.querySelectorAll('.dia-pics img').forEach(im => im.classList.toggle('on', +im.dataset.i === i));
+    document.querySelectorAll('.dia-t').forEach(t => { const on = +t.dataset.i === i; t.hidden = !on; t.classList.toggle('on', on); });
+    diaBs.forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+    diaR.value = i; diaR.style.setProperty('--p', (i / (diaBs.length - 1) * 100) + '%');
+    diaR.setAttribute('aria-valuetext', diaBs[i].textContent.replace(/^(\d+h)/, '$1, '));
+  };
+  diaR.addEventListener('input', () => diaSet(+diaR.value));
+  diaBs.forEach(b => b.addEventListener('click', () => diaSet(+b.dataset.i)));
+  diaSet(0);
+
+  // ---- monte sua estadia ----
+  const ROT = {
+    'Encontro de família': ['Chegada, quartos arrumados e lanche na varanda', 'Piscina de manhã, churrasco no almoço, pôr do sol no mirante', 'Café no mirante e almoço de despedida'],
+    'Casamento': ['Chegada e montagem da decoração', 'Cerimônia no fim da tarde, com a serra ao fundo, e festa na área coberta', 'Almoço com a família e piscina'],
+    'Batismo / grupo da igreja': ['Chegada, louvor no gramado e janta', 'Culto pela manhã, batismo e almoço de comunhão', 'Oração no mirante e despedida'],
+    'Aniversário / festa': ['Chegada e preparação da festa', 'Festa com churrasco, sinuca e parabéns', 'Piscina e almoço com quem ficou'],
+    'Empresa': ['Chegada e reunião na área coberta', 'Dinâmicas no gramado, churrasco e piscina', 'Pôr do sol no mirante e retorno'],
+    'Amigos': ['Chegada, cerveja gelada e sinuca', 'Piscina, churrasco e campo', 'Café no mirante e volta pra BH'],
+    'Descanso / casal': ['Chegada sem pressa e rede na varanda', 'Piscina aquecida, leitura e pôr do sol', 'Café no mirante e volta devagar'],
+  };
+  const TIT = {'Encontro de família':'O fim de semana da família','Casamento':'Seu mini casamento na serra','Batismo / grupo da igreja':'O encontro da igreja','Aniversário / festa':'A festa que vira fim de semana','Empresa':'A equipe fora do escritório','Amigos':'A turma reunida','Descanso / casal':'Dias de descanso a dois'};
+  const plan = $('plan');
+  const plVal = () => ({ oc: plan.querySelector('[name=pl-oc]:checked').value, pes: +$('pl-pes').value, noites: +plan.querySelector('[name=pl-noites]:checked').value, pisc: $('pl-pisc').checked, kids: $('pl-kids').checked, chur: $('pl-chur').checked });
+  function plDraw() {
+    const v = plVal(), r = ROT[v.oc], dias = v.noites + 1;
+    $('pl-pes-o').textContent = v.pes; $('pl-pes').style.setProperty('--p', ((v.pes - 2) / 28 * 100) + '%');
+    $('po-title').textContent = TIT[v.oc];
+    $('po-meta').textContent = `${v.pes} pessoas · ${v.noites === 3 ? '3 noites ou mais' : v.noites + (v.noites > 1 ? ' noites' : ' noite')} · sítio só pra vocês`;
+    const nomes = ['Chegada', 'Dia 2', 'Dia 3', 'Dia 4'];
+    const passos = dias === 2 ? [r[0] + '. À noite, sinuca e conversa', r[1].split(',')[0] + '. ' + r[2]] : dias === 3 ? r : [r[0], r[1], 'Dia livre: piscina, campo e rede', r[2]];
+    $('po-days').innerHTML = passos.map((t, i) => `<li><b>${i === passos.length - 1 && i > 0 ? 'Volta' : nomes[i]}</b>${t}</li>`).join('');
+    const tips = [];
+    if (v.pisc) tips.push('Piscina aquecida: peça com 48h de antecedência.');
+    if (v.kids) tips.push('Com criança: o campo e a piscina ficam do lado da casa.');
+    if (v.pes >= 20) tips.push(`${v.pes} pessoas: as mesas longas da área coberta reúnem todo mundo.`);
+    if (v.oc === 'Casamento' || v.oc === 'Aniversário / festa' || v.oc === 'Empresa') tips.push('Buffet, decoração e som: combine com a gente antes.');
+    if (v.oc === 'Batismo / grupo da igreja') tips.push('Batismo na piscina: combine com a gente antes.');
+    $('po-tips').innerHTML = tips.map(t => `<p>${t}</p>`).join('');
+    const lista = ['Roupa de cama e banho (confirme com a gente se precisa)', 'Protetor solar e repelente', 'Agasalho pra noite na serra', 'Roupa de banho e chinelo', 'Bebidas e comida do grupo'];
+    if (v.chur) lista.push('Carne, carvão e sal grosso (confirme se tem carvão)');
+    if (v.kids) lista.push('Boias e brinquedos das crianças');
+    if (v.oc === 'Casamento' || v.oc === 'Aniversário / festa') lista.push('Decoração, bolo e lembrancinhas');
+    if (v.oc === 'Batismo / grupo da igreja') lista.push('Bíblias, violão e roupas brancas pro batismo');
+    if (v.oc === 'Empresa') lista.push('Notebook, extensão e material da reunião');
+    $('po-list').innerHTML = lista.map((t, i) => `<li><label><input type="checkbox"> ${t}</label></li>`).join('');
+    $('po-count').textContent = `(${lista.length} itens)`;
+    const msg = ['Olá! Montei meu plano no site do Recanto Almeida:', '', `*Ocasião:* ${v.oc}`, `*Pessoas:* ${v.pes}`, `*Noites:* ${v.noites === 3 ? '3 ou mais' : v.noites}`, `*Piscina aquecida:* ${v.pisc ? 'sim' : 'não'}`, `*Crianças:* ${v.kids ? 'sim' : 'não'}`, '', 'Quais datas vocês têm livres e qual o valor?'].join('\n');
+    $('po-wa').href = waUrl(msg);
+  }
+  ['input','change'].forEach(ev => plan.addEventListener(ev, plDraw));
+  $('po-dates').addEventListener('click', () => {
+    const v = plVal(); marcaMotivo(v.oc); $('pessoas').value = v.pes; $('q-pes').value = v.pes;
+    const pr = [...document.querySelectorAll('input[name=piscina]')].find(x => x.value === (v.pisc ? 'sim' : 'não')); if (pr) pr.checked = true;
+    const cr = $(v.kids ? 'cr-s' : 'cr-n'); if (cr) cr.checked = true;
+    atualizar(); qSync();
+  });
+  plDraw();
 
   // ---- abas de eventos ----
   const evTabs = [...document.querySelectorAll('.ev-tabs [role=tab]')];

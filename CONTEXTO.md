@@ -13,6 +13,7 @@ Feito com a receita `site-clinica-premium` (site da Val) adaptada para hospedage
   - Topo: foto na largura toda + cartão "Consulte sua data" (entrada, saída, pessoas → WhatsApp). Ele preenche também a consulta completa e o calendário.
   - Espaços: grade de fotos (`.bento`) + "O que tem no sítio" (`.amenities`), com a coluna "Pergunte antes" para o que não está confirmado.
   - Eventos (`#eventos`, 09/12/2026): abas Casamento, Batismo e igreja, Aniversário e festa, Família e amigos, Empresa. Cada aba tem foto, lista, "ideia de roteiro" e botão que marca a ocasião na consulta. A ocasião também está na consulta rápida (`#q-oc`) e nos motivos do formulário. Falta o dono confirmar que aceita eventos e batismo na piscina.
+  - Painéis interativos (10/12/2026): "Um dia no Recanto" (`.dia`, linha do tempo 7h a 21h com foto e texto) e "Monte sua estadia" (`#planejar`: ocasião, pessoas, noites, piscina/crianças/churrasco → roteiro, dicas, lista do que levar, envio pelo WhatsApp e "Escolher as datas", que preenche a consulta). Nada é guardado no aparelho.
   - Como chegar: botões de rota no Google Maps e Waze; vídeo do pôr do sol no lugar da foto.
   - Consulta: calendário (`#cal`) com as datas de `BLOQUEIOS` riscadas; tocar na entrada e na saída preenche o formulário.
 - `img/` — fotos recortadas dos posts do Instagram e do site antigo (sem o texto por cima). `og.jpg` = imagem de compartilhamento.
