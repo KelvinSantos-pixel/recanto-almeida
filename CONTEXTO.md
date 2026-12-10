@@ -17,7 +17,9 @@ Feito com a receita `site-clinica-premium` (site da Val) adaptada para hospedage
   - Consulta: calendário (`#cal`) com as datas de `BLOQUEIOS` riscadas; tocar na entrada e na saída preenche o formulário.
 - `img/` — fotos recortadas dos posts do Instagram e do site antigo (sem o texto por cima). `og.jpg` = imagem de compartilhamento.
 - `midia/` — vídeos do Instagram: `passeio.mp4` (43 s, com som ao tocar) e `cafezinho.mp4` (pôr do sol em loop, sem som). Ficaram de fora: o vídeo da estrada (câmera de segurança) e os 2 reels de dezembro que dizem "até 25 pessoas" (a bio e o site dizem 30; confirmar).
-- `fonts/` — Fraunces e Figtree (@fontsource-variable).
+- `fonts/` — Playfair Display (títulos, a mesma do site da Val, pedido do Kelvin 09/12/2026) e Figtree (texto), do @fontsource-variable. Os arquivos Fraunces ficaram na pasta, sem uso.
+- Cores tiradas da logo (09/12/2026): verde-escuro `#1d4a38` (botões, `--barro-deep`), laranja do tucano `#c4520a` (destaques, `--barro`), amarelo do bico `#f7b52c` (`--gold`), tinta `#142526`, creme `#fbf6e8`. Os nomes das variáveis continuam os antigos.
+- Frase do topo: "Pra reunir quem você ama, com vista pra serra." (o Kelvin não gostou de "só pro seu grupo").
 - `docs/planejamento.md` — os 6 documentos.
 
 ## Confirmado (Instagram e site antigo sitiorecantoalmeida.netlify.app)
