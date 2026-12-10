@@ -501,12 +501,14 @@
   .quick-sub{font-size:.88rem;color:var(--muted);margin-top:-.5rem}
   .quick label{display:grid;gap:.3rem;font-size:.84rem;font-weight:600;color:var(--muted)}
   .quick label small{font-weight:400}
-  .q-dates{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .q-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .quick{grid-template-columns:minmax(0,1fr)}
+  .quick input,.quick select{width:100%;min-width:0}
   .quick input{min-height:48px;padding:10px 12px}
   .q-go{justify-content:center;font-size:1rem;padding:1em}
   .q-err{font-size:.85rem;color:#a3261b;min-height:0}
   .q-err:empty{display:none}
-  .quick-more{font-size:.86rem;text-align:center;color:var(--barro-deep);text-decoration:underline;text-underline-offset:3px;padding:.4rem 0}
+  .quick-more{font-size:.86rem;text-align:center;color:var(--barro-deep);text-decoration:underline;text-underline-offset:3px;padding:.75rem 0}
   @media (min-width:901px){
     header:not(.scrolled) .logo,header:not(.scrolled) .menu a:not(.btn){color:#fff}
     header:not(.scrolled) .logo small{color:var(--gold)}
@@ -639,6 +641,8 @@
   .cal-d.res{text-decoration:line-through;background:repeating-linear-gradient(135deg, oklch(92% .03 40), oklch(92% .03 40) 4px, transparent 4px, transparent 8px);color:oklch(55% .05 35)}
   .cal-d.mid{background:oklch(93% .05 60);border-radius:4px}
   .cal-d.sel{background:var(--barro-deep);color:#fff;font-weight:700}
+  .cal-msg{font-size:.85rem;color:#a3261b;margin-top:.6rem}
+  .cal-msg:empty{display:none}
   .cal-legend{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:.8rem}
   .lg{width:14px;height:14px;border-radius:4px;display:inline-block}
   .lg-sel{background:var(--barro-deep)}
@@ -687,7 +691,7 @@
         <a class="rating" href="https://www.google.com/maps/search/?api=1&amp;query=S%C3%ADtio+Recanto+Almeida+Azurita+Mateus+Leme" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>15 avaliações no Google</span></a>
       </div>
       <form class="quick" id="quick" novalidate aria-labelledby="t-quick">
-        <h2 id="t-quick">Consulte sua data</h2>
+        <h2 id="t-quick">Sua data está livre?</h2>
         <p class="quick-sub">Resposta com disponibilidade e valor pelo WhatsApp.</p>
         <div class="q-dates">
           <label>Entrada<input type="date" id="q-in"></label>
@@ -917,6 +921,7 @@
         <div class="cal" id="cal">
           <div class="cal-head"><button type="button" class="cal-nav" data-d="-1" aria-label="Mês anterior">‹</button><strong class="cal-title" aria-live="polite"></strong><button type="button" class="cal-nav" data-d="1" aria-label="Próximo mês">›</button></div>
           <div class="cal-grid" role="grid"></div>
+          <p class="cal-msg" role="status"></p>
           <p class="cal-legend"><span class="lg lg-sel"></span>sua escolha <span class="lg lg-res"></span>já reservado</p>
         </div>
         <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Réveillon (30/12 a 03/01) já está reservado.</b> As outras datas a gente confirma no WhatsApp.</span></p>
@@ -1218,7 +1223,7 @@
   // ---- consulta de data: monta a mensagem pro WhatsApp ----
   const $ = id => document.getElementById(id);
   const dias = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
-  const fmt = iso => { if (!iso) return ''; const [a,m,d] = iso.split('-').map(Number); return `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')} (${dias[new Date(a, m-1, d).getDay()]})`; };
+  const fmt = iso => { if (!iso) return ''; const [a,m,d] = iso.split('-').map(Number); return `${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${a} (${dias[new Date(a, m-1, d).getDay()]})`; };
   const radio = n => { const r = document.querySelector(`input[name="${n}"]:checked`); return r ? r.value : ''; };
   const hojeISO = (() => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); })();
   $('entrada').min = hojeISO; $('saida').min = hojeISO;
@@ -1312,12 +1317,15 @@
   qGo.addEventListener('click', e => { const m = qCheck(); qErr.textContent = m; if (m) e.preventDefault(); });
 
   // ---- calendário: datas reservadas riscadas; toque na entrada e na saída ----
-  const cal = $('cal'), calGrid = cal.querySelector('.cal-grid'), calTitle = cal.querySelector('.cal-title');
+  const calMsg = document.querySelector('.cal-msg'), cal = $('cal'), calGrid = cal.querySelector('.cal-grid'), calTitle = cal.querySelector('.cal-title');
   const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   let view = new Date(); view.setDate(1);
   const minView = new Date(view);
+  let lastE = '';
+  const goMonth = () => { const e = $('entrada').value; if (!e || e === lastE) return; lastE = e; const [a, m] = e.split('-').map(Number); view = new Date(a, m - 1, 1); };
   function drawCal() {
+    goMonth();
     const y = view.getFullYear(), m = view.getMonth(), first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
     const e = $('entrada').value, o = $('saida').value;
     calTitle.textContent = `${meses[m][0].toUpperCase()+meses[m].slice(1)} de ${y}`;
@@ -1335,7 +1343,9 @@
   calGrid.addEventListener('click', ev => {
     const b = ev.target.closest('.cal-d'); if (!b || b.disabled) return;
     const k = b.dataset.k, e = $('entrada').value, o = $('saida').value;
+    calMsg.textContent = '';
     if (!e || o || k <= e) { $('entrada').value = k; $('saida').value = ''; }
+    else if (bloqueada(e, k)) { $('entrada').value = k; $('saida').value = ''; calMsg.textContent = 'Esse período passa pelo Réveillon, que já está reservado. Começamos de novo a partir deste dia.'; }
     else $('saida').value = k;
     qIn.value = $('entrada').value; qOut.value = $('saida').value; qGo.href = waUrl(qMsg());
     $('entrada').dispatchEvent(new Event('change', {bubbles:true})); atualizar(); drawCal();
